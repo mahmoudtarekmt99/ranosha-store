@@ -747,7 +747,8 @@ const SEED=[
 {"id": "c294", "name": "عرض اسبلاش مضلع دون+ لوشن دون كود 3462", "price": 100, "cat": "برفان", "emoji": "🌸", "img": "product-c294.jpg", "badge": "عرض 🎁", "desc": "عرض اسبلاش مضلع دون+ لوشن دون كود 3462 — من قسم برفان في رنوشا ستور 👑"},
 {"id": "c295", "name": "مسكره ام ان دوبلنج", "price": 120, "cat": "مكياج", "emoji": "💄", "img": "product-c295.jpg", "badge": "جديد ✨", "desc": "مسكره ام ان دوبلنج — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c296", "name": "عرض اسبلاش لوكس خمره+برفان خمره ميني", "price": 150, "cat": "برفان", "emoji": "🌸", "img": "product-c296.jpg", "badge": "عرض 🎁", "desc": "عرض اسبلاش لوكس خمره+برفان خمره ميني — من قسم برفان في رنوشا ستور 👑"},
-{"id": "c297", "name": "مسكره ام ان", "price": 150, "cat": "مكياج", "emoji": "💄", "img": "product-c297.jpg", "badge": "جديد ✨", "desc": "مسكره ام ان — من قسم مكياج في رنوشا ستور 👑"}];
+{"id": "c297", "name": "مسكره ام ان", "price": 150, "cat": "مكياج", "emoji": "💄", "img": "product-c297.jpg", "badge": "جديد ✨", "desc": "مسكره ام ان — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c298", "name": "ليب استيك روز جولد", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c298.jpg", "badge": "جديد ✨", "desc": "ليب استيك روز جولد — من قسم مكياج في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -757,12 +758,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="85"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="86"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","85");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","86");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
