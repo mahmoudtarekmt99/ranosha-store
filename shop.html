@@ -609,7 +609,15 @@ const SEED=[
 {"id": "c198", "name": "صنيه شبكه", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c198.jpg", "badge": "جديد ✨", "desc": "صنيه شبكه — من قسم أدوات منزلية في رنوشا ستور 👑"},
 {"id": "c199", "name": "مكنسه رويال", "price": 1150, "cat": "أجهزة", "emoji": "⚡", "img": "product-c199.jpg", "badge": "جديد ✨", "desc": "مكنسه رويال — من قسم أجهزة في رنوشا ستور 👑"},
 {"id": "c200", "name": "فانوس بيت 30سم — كود 3629", "price": 200, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c200.jpg", "badge": "جديد ✨", "desc": "فانوس بيت 30سم — كود 3629 — من قسم زينة رمضان في رنوشا ستور 👑"},
-{"id": "c201", "name": "فانوس خماسي", "price": 200, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c201.jpg", "badge": "جديد ✨", "desc": "فانوس خماسي — من قسم زينة رمضان في رنوشا ستور 👑"}];
+{"id": "c201", "name": "فانوس خماسي", "price": 200, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c201.jpg", "badge": "جديد ✨", "desc": "فانوس خماسي — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c202", "name": "مسجل صوت ميني", "price": 100, "cat": "أجهزة", "emoji": "⚡", "img": "product-c202.jpg", "badge": "جديد ✨", "desc": "مسجل صوت ميني — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c203", "name": "طقم سجادة مبطن + مصحف + سبحه", "price": 350, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c203.jpg", "badge": "جديد ✨", "desc": "طقم سجادة مبطن + مصحف + سبحه — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c204", "name": "طبله جلد بتنور", "price": 40, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c204.jpg", "badge": "جديد ✨", "desc": "طبله جلد بتنور — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c205", "name": "مفرش سفره قطيفه 1.5*1.5", "price": 180, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c205.jpg", "badge": "جديد ✨", "desc": "مفرش سفره قطيفه 1.5*1.5 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c206", "name": "طقم سبحه 3*1 سبحه +قلم + خاتم", "price": 60, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c206.jpg", "badge": "جديد ✨", "desc": "طقم سبحه 3*1 سبحه +قلم + خاتم — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c207", "name": "ستاره قطيفه رمضان", "price": 280, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c207.jpg", "badge": "جديد ✨", "desc": "ستاره قطيفه رمضان — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c208", "name": "كلوب + شخصيات زيت كبير 30سم", "price": 1400, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c208.jpg", "badge": "جديد ✨", "desc": "كلوب + شخصيات زيت كبير 30سم — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c209", "name": "فانوس مربع زيت 15سم نور — كود 3640", "price": 150, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c209.jpg", "badge": "جديد ✨", "desc": "فانوس مربع زيت 15سم نور — كود 3640 — من قسم زينة رمضان في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -619,12 +627,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="13"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="14"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","13");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","14");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
