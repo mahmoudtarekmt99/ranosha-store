@@ -660,7 +660,9 @@ const SEED=[
 {"id": "c249", "name": "كحل سيفورا علبه كود 3567", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c249.jpg", "badge": "جديد ✨", "desc": "كحل سيفورا علبه كود 3567 — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c250", "name": "شبشب استيتش", "price": 150, "cat": "ملابس", "emoji": "👗", "img": "product-c250.jpg", "badge": "جديد ✨", "desc": "شبشب استيتش — من قسم ملابس في رنوشا ستور 👑"},
 {"id": "c251", "name": "شراب لوكس دبدوب دسته كود 3577", "price": 160, "cat": "ملابس", "emoji": "👗", "img": "product-c251.jpg", "badge": "جديد ✨", "desc": "شراب لوكس دبدوب دسته كود 3577 — من قسم ملابس في رنوشا ستور 👑"},
-{"id": "c252", "name": "بوله تفاحه ريان 6ق", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c252.jpg", "badge": "عرض 🎁", "desc": "بوله تفاحه ريان 6ق — من قسم أدوات منزلية في رنوشا ستور 👑"}];
+{"id": "c252", "name": "بوله تفاحه ريان 6ق", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c252.jpg", "badge": "عرض 🎁", "desc": "بوله تفاحه ريان 6ق — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c253", "name": "طقم شربات اشكال رمضان 7ق سيتي جلاس كود 3536", "price": 300, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c253.jpg", "badge": "جديد ✨", "desc": "طقم شربات اشكال رمضان 7ق سيتي جلاس كود 3536 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c254", "name": "طقم كرم صنيه +دورق +4كوب كود 3537", "price": 200, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c254.jpg", "badge": "جديد ✨", "desc": "طقم كرم صنيه +دورق +4كوب كود 3537 — من قسم أدوات منزلية في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -670,12 +672,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="51"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="53"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","51");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","53");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
