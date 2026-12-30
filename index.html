@@ -652,7 +652,10 @@ const SEED=[
 {"id": "c242", "name": "حبل خياميه قماش 5 متر كود 3560", "price": 15, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c242.jpg", "badge": "جديد ✨", "desc": "حبل خياميه قماش 5 متر كود 3560 — من قسم زينة رمضان في رنوشا ستور 👑"},
 {"id": "c243", "name": "دلايه خشب رمضان شكل جامع", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c243.jpg", "badge": "جديد ✨", "desc": "دلايه خشب رمضان شكل جامع — من قسم زينة رمضان في رنوشا ستور 👑"},
 {"id": "c244", "name": "دلايه خشب رمضان شكل عربيه", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c244.jpg", "badge": "جديد ✨", "desc": "دلايه خشب رمضان شكل عربيه — من قسم زينة رمضان في رنوشا ستور 👑"},
-{"id": "c245", "name": "دلايه خشب شكل قمر مدور كود 3563", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c245.jpg", "badge": "جديد ✨", "desc": "دلايه خشب شكل قمر مدور كود 3563 — من قسم زينة رمضان في رنوشا ستور 👑"}];
+{"id": "c245", "name": "دلايه خشب شكل قمر مدور كود 3563", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c245.jpg", "badge": "جديد ✨", "desc": "دلايه خشب شكل قمر مدور كود 3563 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c246", "name": "دلايه خشب شكل فانوس كود 3564", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c246.jpg", "badge": "جديد ✨", "desc": "دلايه خشب شكل فانوس كود 3564 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c247", "name": "دلايه خشب رمضان كريم كبيره كود 3565", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c247.jpg", "badge": "جديد ✨", "desc": "دلايه خشب رمضان كريم كبيره كود 3565 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c248", "name": "كريم بيور وايت كود 3566", "price": 150, "cat": "سكين كير", "emoji": "🧴", "img": "product-c248.jpg", "badge": "جديد ✨", "desc": "كريم بيور وايت كود 3566 — من قسم سكين كير في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -662,12 +665,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="43"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="46"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","43");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","46");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
