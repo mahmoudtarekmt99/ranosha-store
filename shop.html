@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ranosha Store 👑 | كل ما تحتاجينه في مكان واحد</title>
-<meta name="description" content="Ranosha Store — مكياج، سكين كير، أجهزة، اكسسوارات، أدوات منزلية، ألعاب، روزات، شنط وملابس. كل ما تحتاجينه في مكان واحد.">
+<title>رنوشا ستور 👑 | Ranosha Store | كل ما تحتاجينه في مكان واحد</title>
+<meta name="description" content="رنوشا ستور — Ranosha Store — مكياج، سكين كير، أجهزة، اكسسوارات، أدوات منزلية وألعاب. كل ما تحتاجينه في مكان واحد.">
 <meta name="theme-color" content="#e91e8c">
 <link rel="manifest" href="shop-manifest.json">
 <script>if(/(^|\/)shop\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has("shop"))document.documentElement.classList.add("public");</script>
@@ -220,6 +220,31 @@ nav button .badge{background:var(--maroon);top:0;inset-inline-start:auto;inset-i
  h2{font-size:19px}
 }
 
+
+/* v13 fixes: header fits phone, price one line, logo badge not full-thumb */
+header{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 10px;gap:6px}
+.hside{gap:5px;min-width:0}
+.logo{min-width:0}
+.logo>div{white-space:nowrap;font-size:17px}
+.logo small{white-space:nowrap;font-size:10.5px}
+.logo .headlogo{width:46px;height:46px;flex:none}
+.iconbtn{padding:8px 9px;font-size:16px}
+.arbtn{padding:7px 8px}
+.thumb img.brandlogo{width:54px;height:54px;object-fit:cover}
+.pricerow{align-items:center}
+.pricewrap{min-width:0}
+.price{display:block;white-space:nowrap;font-size:19px;font-weight:900;line-height:1.25}
+.old{display:block;white-space:nowrap;margin:0;font-size:13px}
+@media(max-width:560px){
+  .logo small{display:none}
+  .logo>div{font-size:16px}
+  .logo .headlogo{width:42px;height:42px}
+  .iconbtn{padding:7px 8px;font-size:15px}
+  .arbtn{padding:6px 7px;font-size:13px}
+  .arbtn .pf{width:23px;height:23px;font-size:13px}
+  header .hside:first-child .iconbtn{display:none}
+  .price{font-size:17.5px}
+}
 </style>
 </head>
 <body>
@@ -240,13 +265,13 @@ nav button .badge{background:var(--maroon);top:0;inset-inline-start:auto;inset-i
 <div class="hside"><button class="arbtn" onclick="goHome()" aria-label="الرئيسية"><span class="pf">👤</span>AR</button>
 <button class="iconbtn" onclick="installApp()" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
 <button class="iconbtn" id="logoutBtn" onclick="logout()" title="خروج" aria-label="خروج">↩️</button></div>
-<div class="logo"><img class="headlogo" src="logo.png" alt="Ranosha Store"><div>Ranosha <span>Store</span></div><small>👑 كل ما تحتاجينه في مكان واحد</small></div>
+<div class="logo"><img class="headlogo" src="logo.png" alt="Ranosha Store"><div>Ranosha <span>Store</span></div><small>👑 رنوشا ستور — كل ما تحتاجينه في مكان واحد</small></div>
 <div class="hside end"><button class="iconbtn" onclick="document.getElementById('q').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),450)" aria-label="بحث">🔍</button>
 <button class="iconbtn" onclick="showFavs()" aria-label="المفضلة">❤️<span class="badge" id="favCount">0</span></button>
 <button class="iconbtn" onclick="openCart()" aria-label="السلة">🛍️<span class="badge" id="cartCount">0</span></button></div>
 </header>
 
-<div class="marquee"><div>💗 أهلًا بيكي في Ranosha Store 👑 &nbsp;•&nbsp; روزات 🌹 شنط 👜 ملابس 👗 اكسسوارات 💎 سكين كير 🧴 مكياج 💄 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
+<div class="marquee"><div>💗 أهلًا بيكي في رنوشا ستور 👑 &nbsp;•&nbsp; مكياج 💄 سكين كير 🧴 أجهزة ⚡ اكسسوارات 💎 أدوات منزلية 🏠 ألعاب 🧸 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
 
 <div class="hero"><img src="cover.jpg" alt="Ranosha Store">
 <div class="hero-bar">💗 كل ما تحتاجينه في مكان واحد 💗</div></div>
@@ -267,7 +292,7 @@ nav button .badge{background:var(--maroon);top:0;inset-inline-start:auto;inset-i
 <h2 id="catsTitle">▦ الفئات<small>اختاري قسمك المفضل</small></h2>
 <div class="cats" id="cats"></div>
 
-<h2>🔥 الأكثر طلبًا<small>منتجات البنات بيحبوها</small></h2>
+<h2 id="railTitle">🔥 الأكثر طلبًا<small>منتجات البنات بيحبوها</small></h2>
 <div class="rail" id="rail"></div>
 
 <h2 id="gridTitle">✨ كل المنتجات</h2>
@@ -326,7 +351,7 @@ nav button .badge{background:var(--maroon);top:0;inset-inline-start:auto;inset-i
 </div>
 
 <footer><img src="logo.png" alt="Ranosha Store"><b>👑 Ranosha Store 👑</b><br>
-<span class="follow">تابعينا للحصول على آخر العروض والخصومات. أفضل المنتجات بأفضل الأسعار 💗</span><br>
+<span class="follow">رنوشا ستور 👑 تابعينا للحصول على آخر العروض والخصومات. أفضل المنتجات بأفضل الأسعار 💗</span><br>
 كل ما تحتاجينه في مكان واحد 💄👗🧢👒<br>
 <button class="paybtn" onclick="goPay()">📱 الدفع بفودافون كاش</button></footer>
 </main>
@@ -368,21 +393,9 @@ const SEED=[
 {id:"kemei",name:"ماكينة كيمي رجالي",price:400,cat:"أجهزة",emoji:"✂️",img:"product-kemei.jpg",badge:"جديد ✨",desc:"ماكينة كيمي رجالي 3 في 1 للحلاقة والتشذيب ✂️"},
 {id:"needle",name:"إبرة بثور",price:8,cat:"سكين كير",emoji:"✨",img:"product-needle.jpg",badge:"جديد ✨",desc:"إبرة بثور لتنضيف البشرة والرؤوس السوداء ✨"},
 {id:"fruit-acids",name:"أحماض فواكه",price:100,cat:"سكين كير",emoji:"🍍",img:"product-fruit-acids.jpg",badge:"جديد ✨",desc:"أحماض فواكه لتقشير وتجديد البشرة 🍍✨"},
-{id:"rabbit",name:"أرنب",price:100,old:150,cat:"ألعاب",emoji:"🐰",img:"product-rabbit.jpg",badge:"الأكثر طلبًا 🔥",desc:"أرنب فرو ناعم وكيوت، هدية حلوة لأي بنوتة 🐰💗"},
-{id:"disaar",name:"أساس ديزار",price:150,old:200,cat:"مكياج",emoji:"💄",img:"product-disaar.jpg",badge:"عرض 🎁",desc:"كريم أساس ديزار بفيتامين C — أساس وتفتيح وواقي من الشمس 3×1 ✨"},
-{id:"device",name:"جهاز شفط دهون",price:150,old:220,cat:"سكين كير",emoji:"✨",img:"product-device.jpg",badge:"جديد ✨",desc:"جهاز شفط دهون وتنضيف البشرة والرؤوس السوداء لبشرة صافية وناعمة ✨"},
-{id:"s1",name:"بوكيه روزات وردي",price:250,old:320,cat:"روزات",emoji:"🌹",badge:"الأكثر طلبًا 🔥",desc:"بوكيه روزات وردي شيك يليق بأحلى هدية 🌹"},
-{id:"s2",name:"روزة حمراء فاخرة",price:80,cat:"روزات",emoji:"🌹",desc:"روزة حمراء فاخرة بتغليف أنيق ❤️"},
-{id:"s3",name:"شنطة يد سوداء أنيقة",price:650,old:800,cat:"شنط",emoji:"👜",badge:"عرض 🎁",desc:"شنطة يد سوداء أنيقة بسلسلة ذهبية 👜✨"},
-{id:"s4",name:"شنطة كروس وردي",price:420,cat:"شنط",emoji:"👛",desc:"شنطة كروس وردي عملية وخفيفة لكل يوم 👛"},
-{id:"s5",name:"فستان سهرة وردي",price:850,old:1100,cat:"ملابس",emoji:"👗",badge:"جديد ✨",desc:"فستان سهرة وردي يخطف العين 👗💗"},
-{id:"s6",name:"طقم كاجوال صيفي",price:540,cat:"ملابس",emoji:"👚",desc:"طقم كاجوال صيفي مريح وشيك 👚"},
-{id:"s7",name:"سلسلة ذهبية",price:380,old:460,cat:"اكسسوارات",emoji:"💎",desc:"سلسلة ذهبية رقيقة تليق على كل حاجة 💎"},
-{id:"s8",name:"حلق لؤلؤ",price:150,cat:"اكسسوارات",emoji:"✨",desc:"حلق لؤلؤ أنيق للمناسبات والخروجات ✨"},
-{id:"s9",name:"كريم ترطيب البشرة",price:220,cat:"سكين كير",emoji:"🧴",desc:"كريم ترطيب عميق لبشرة ناعمة طول اليوم 🧴"},
-{id:"s10",name:"سيروم فيتامين C",price:310,old:390,cat:"سكين كير",emoji:"💧",badge:"الأكثر طلبًا 🔥",desc:"سيروم فيتامين C لنضارة وتفتيح البشرة 💧✨"},
-{id:"s11",name:"روج وردي مات",price:180,cat:"مكياج",emoji:"💄",desc:"روج وردي مات ثابت ولونه يجنن 💄"},
-{id:"s12",name:"باليت ظلال عيون",price:290,old:360,cat:"مكياج",emoji:"🎨",desc:"باليت ظلال عيون بألوان تناسب كل اللوكات 🎨"},
+{id:"rabbit",name:"أرنب",price:100,cat:"ألعاب",emoji:"🐰",img:"product-rabbit.jpg",badge:"جديد ✨",desc:"أرنب فرو ناعم وكيوت، هدية حلوة لأي بنوتة 🐰💗"},
+{id:"disaar",name:"أساس ديزار",price:150,cat:"مكياج",emoji:"💄",img:"product-disaar.jpg",badge:"جديد ✨",desc:"كريم أساس ديزار بفيتامين C — أساس وتفتيح وواقي من الشمس 3×1 ✨"},
+{id:"device",name:"جهاز شفط دهون",price:150,cat:"سكين كير",emoji:"✨",img:"product-device.jpg",badge:"جديد ✨",desc:"جهاز شفط دهون وتنضيف البشرة والرؤوس السوداء لبشرة صافية وناعمة ✨"},
 {"id": "c1", "name": "لعبة الأخطبوط", "price": 300, "cat": "ألعاب", "emoji": "🧸", "img": "product-c01.jpg", "badge": "جديد ✨", "desc": "لعبة الأخطبوط — من قسم ألعاب في Ranosha Store 👑💗"},
 {"id": "c2", "name": "فلوليس 2×1 — كود 12", "price": 150, "cat": "أجهزة", "emoji": "⚡", "img": "product-c02.jpg", "badge": "جديد ✨", "desc": "فلوليس 2×1 — كود 12 — من قسم أجهزة في Ranosha Store 👑💗"},
 {"id": "c3", "name": "كبة يدوي — كود 13", "price": 150, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c03.jpg", "badge": "جديد ✨", "desc": "كبة يدوي — كود 13 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
@@ -490,11 +503,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="5"){products=stored;}
+  if(stored&&localStorage.getItem("ranosha_ver")==="6"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","5");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+{const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","6");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
@@ -509,7 +523,7 @@ toast("بيفتح كود تحويل فودافون كاش بمبلغ "+amt+"ج �
 return true;}
 function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").toLowerCase();
 const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
+if((u==="ranosha"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
 else{$("err").style.display="block";}}
 function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";const fl=$("floats");if(fl)fl.style.display="flex";
 if(PUBLIC_MODE){["owner","logoutBtn","ownerNavBtn"].forEach(id=>{const el=$(id);if(el)el.remove();});}
@@ -518,7 +532,7 @@ function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
 $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
 $("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
 function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:products.filter(p=>p.cat===c).length;}
-function renderCats(){$("cats").innerHTML=CATS.map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
+function renderCats(){$("cats").innerHTML=CATS.filter(([n])=>n==="الكل"||n==="المفضلة"||countIn(n)>0).map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
 $("pCat").innerHTML=CATS.slice(1,-1).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
 function setCat(n){cat=n;page=1;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
 function goHome(){cat="الكل";page=1;$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
@@ -532,7 +546,7 @@ ${d?`<span class="sale">خصم ${d}%</span>`:""}
 <button class="fav" onclick="event.stopPropagation();toggleFav('${p.id}')" aria-label="المفضلة">${fav?"❤️":"🤍"}</button></div>
 <div class="b"><h3 onclick="openProduct('${p.id}')">${esc(p.name)}</h3>
 <span class="unit">قطعة · ${esc(p.cat)}</span>
-<div class="pricerow"><div><span class="price">${fmt(p.price)}</span>${d?`<span class="old">${fmt(p.old)}</span>`:""}
+<div class="pricerow"><div class="pricewrap"><span class="price">${fmt(p.price)}</span>${d?`<span class="old">${fmt(p.old)}</span>`:""}
 <div class="avail"><i></i>متوفر</div></div>
 <button class="add" onclick="addCart('${p.id}',1)" aria-label="أضيفي للسلة" title="أضيفي للسلة">+</button></div>
 </div></article>`;}
@@ -561,7 +575,7 @@ const pageList=list.slice((page-1)*PER,page*PER);
 $("grid").innerHTML=pageList.length?pageList.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":"لسه مفيش منتجات هنا 💗"}</div>`;
 renderPager(list.length);
 const hot=products.filter(p=>p.badge&&p.badge.includes("الأكثر")).concat(products.filter(p=>discount(p)>=25));
-$("rail").innerHTML=[...new Map(hot.map(p=>[p.id,p])).values()].slice(0,8).map(card).join("");
+const hotList=[...new Map(hot.map(p=>[p.id,p])).values()].slice(0,8);$("rail").innerHTML=hotList.map(card).join("");$("rail").style.display=hotList.length?"":"none";const rt=$("railTitle");if(rt)rt.style.display=hotList.length?"":"none";
 renderManage();updateCounts();}
 function updateCounts(){const n=Object.values(cart).reduce((s,x)=>s+x,0);
 $("cartCount").textContent=n;$("cartCount2").textContent=n;$("favCount").textContent=favs.length;const f2=$("favCount2");if(f2)f2.textContent=favs.length;}
