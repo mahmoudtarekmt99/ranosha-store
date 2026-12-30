@@ -631,7 +631,11 @@ const SEED=[
 {"id": "c220", "name": "عرض غسول ارجنتو + صن بلوك", "price": 160, "cat": "سكين كير", "emoji": "🧴", "img": "product-c220.jpg", "badge": "عرض 🎁", "desc": "عرض غسول ارجنتو + صن بلوك — من قسم سكين كير في رنوشا ستور 👑"},
 {"id": "c221", "name": "عرض شنطه اسبلاش سكسي +شنطه لوشن سكسي +شنطه مخمريه سكسي — كود 3610", "price": 200, "cat": "برفان", "emoji": "🌸", "img": "product-c221.jpg", "badge": "عرض 🎁", "desc": "عرض شنطه اسبلاش سكسي +شنطه لوشن سكسي +شنطه مخمريه سكسي — كود 3610 — من قسم برفان في رنوشا ستور 👑"},
 {"id": "c222", "name": "فانوس عروسه كبير", "price": 300, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c222.jpg", "badge": "جديد ✨", "desc": "فانوس عروسه كبير — من قسم زينة رمضان في رنوشا ستور 👑"},
-{"id": "c223", "name": "عرض فيكتوريا سيكرت شنطه بادي اسبلاش+شنطه لوشن+شنطه مخمريه — كود 3609", "price": 230, "cat": "برفان", "emoji": "🌸", "img": "product-c223.jpg", "badge": "عرض 🎁", "desc": "عرض فيكتوريا سيكرت شنطه بادي اسبلاش+شنطه لوشن+شنطه مخمريه — كود 3609 — من قسم برفان في رنوشا ستور 👑"}];
+{"id": "c223", "name": "عرض فيكتوريا سيكرت شنطه بادي اسبلاش+شنطه لوشن+شنطه مخمريه — كود 3609", "price": 230, "cat": "برفان", "emoji": "🌸", "img": "product-c223.jpg", "badge": "عرض 🎁", "desc": "عرض فيكتوريا سيكرت شنطه بادي اسبلاش+شنطه لوشن+شنطه مخمريه — كود 3609 — من قسم برفان في رنوشا ستور 👑"},
+{"id": "c224", "name": "فانوس مربع 30سم — كود 3627", "price": 200, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c224.jpg", "badge": "جديد ✨", "desc": "فانوس مربع 30سم — كود 3627 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c225", "name": "فانوس خماسي 30سم", "price": 200, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c225.jpg", "badge": "جديد ✨", "desc": "فانوس خماسي 30سم — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c226", "name": "شراب باريس — كود 3580 — دسته", "price": 150, "cat": "ملابس", "emoji": "👗", "img": "product-c226.jpg", "badge": "جديد ✨", "desc": "شراب باريس — كود 3580 — دسته — من قسم ملابس في رنوشا ستور 👑"},
+{"id": "c227", "name": "سخان بلاطه فول — كود 3581", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c227.jpg", "badge": "جديد ✨", "desc": "سخان بلاطه فول — كود 3581 — من قسم أجهزة في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -641,12 +645,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="23"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="25"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","23");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","25");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
