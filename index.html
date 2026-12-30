@@ -126,8 +126,8 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <img src="cover.jpg" alt="Ranosha Store">
 <div class="login-body">
 <h1>👑 Ranosha Store</h1><p>كل ما تحتاجينه في مكان واحد 💄👗🧢👒</p>
-<label for="user">اسم المستخدم</label><input id="user" autocomplete="username" placeholder="رانوشا">
-<label for="pass">كلمة المرور</label><input id="pass" type="password" inputmode="numeric" autocomplete="current-password" placeholder="•••••">
+<label for="user">اسم المستخدم</label><input id="user" dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ranosha">
+<label for="pass">كلمة المرور</label><input id="pass" dir="ltr" type="password" inputmode="numeric" autocomplete="current-password" placeholder="18000">
 <button class="btn" onclick="doLogin()">تسوقي الآن 🛒</button>
 <div class="err" id="err">اسم المستخدم أو كلمة المرور غير صحيحة، حاولي تاني 💗</div>
 </div></div></section>
@@ -276,12 +276,14 @@ function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(produ
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
-function doLogin(){const u=$("user").value.trim(),p=$("pass").value.trim();
-if((u==="رانوشا"||u.toLowerCase()==="ranosha")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
+function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").toLowerCase();
+const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
 else{$("err").style.display="block";}}
 function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";renderCats();render();}
 function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
 $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+$("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
 function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:products.filter(p=>p.cat===c).length;}
 function renderCats(){$("cats").innerHTML=CATS.map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
 $("pCat").innerHTML=CATS.slice(1,7).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
