@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!-- Public storefront copy of index.html: opens without login; keep in sync with index.html. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranosha Store 👑 | كل ما تحتاجينه في مكان واحد</title>
+<meta name="description" content="Ranosha Store — روزات، شنط، ملابس، اكسسوارات، سكين كير ومكياج. كل ما تحتاجينه في مكان واحد.">
+<meta name="theme-color" content="#e91e8c">
+<link rel="manifest" href="shop-manifest.json">
+<script>if(/(^|\/)shop\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has("shop"))document.documentElement.classList.add("public");</script>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+:root{--pink:#e91e8c;--deep:#b8006b;--soft:#ffe3f2;--ink:#3d0a2a;--red:#e60000;--gold:#d4a017}
+body{background:linear-gradient(180deg,#fff0f7,#ffe3f2 40%,#fff7fb);color:var(--ink);min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;border:0}input,select,textarea{font:inherit}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;font-style:normal;opacity:.35;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg)}}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;position:relative;z-index:1;background:radial-gradient(circle at 80% 10%,#ffd1e8,transparent 55%),linear-gradient(160deg,#fff0f7,#ffc7e2)}
+.login-card{width:min(430px,100%);background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(184,0,107,.28);border:2px solid #ffd1e8;animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.login-card img{width:100%;display:block}.login-body{padding:22px}
+.login-body h1{text-align:center;color:var(--deep);font-size:32px}
+.login-body p{text-align:center;color:#8a4a6d;margin:6px 0 16px}
+.login-body label{display:block;font-weight:700;margin:12px 4px 6px}
+.login-body input{width:100%;padding:14px;border:2px solid #ffc7e2;border-radius:14px;background:#fff7fb;text-align:center;font-size:18px}
+.btn{width:100%;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;font-size:19px;font-weight:800;margin-top:14px;box-shadow:0 10px 24px rgba(233,30,140,.35)}
+.btn.ghost{background:#fff;color:var(--deep);border:2px solid #ffc7e2;box-shadow:none}
+.btn.green{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 10px 24px rgba(18,140,74,.3)}
+.err{display:none;background:#ffe1e1;color:#a10000;padding:10px;border-radius:12px;text-align:center;margin-top:12px;font-weight:700}
+#app{display:none;max-width:1020px;margin:auto;padding-bottom:104px;position:relative;z-index:1}
+header{position:sticky;top:0;z-index:30;background:rgba(255,240,247,.95);backdrop-filter:blur(8px);padding:11px 14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #ffd1e8}
+.logo{font-size:25px;font-weight:900;color:var(--deep)}.logo span{color:var(--ink)}.spacer{flex:1}
+.iconbtn{background:#fff;border:2px solid #ffc7e2;border-radius:14px;padding:9px 12px;font-weight:800;color:var(--deep);position:relative;font-size:15px}
+.badge{position:absolute;top:-8px;inset-inline-start:-8px;background:var(--pink);color:#fff;border-radius:99px;padding:1px 8px;font-size:13px}
+.marquee{background:linear-gradient(90deg,var(--deep),var(--pink),var(--deep));color:#fff;font-weight:800;padding:9px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.hero{margin:16px;border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(184,0,107,.25);border:3px solid #fff;position:relative}
+.hero img{width:100%;display:block}
+.hero-bar{background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;text-align:center;padding:16px;font-size:20px;font-weight:800}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
+.offer{border-radius:20px;padding:16px 10px;text-align:center;color:#fff;font-weight:900;box-shadow:0 10px 22px rgba(184,0,107,.18)}
+.offer small{display:block;font-weight:700;opacity:.95;margin-top:4px}
+.o1{background:linear-gradient(140deg,#ff5fa2,#b8006b)}.o2{background:linear-gradient(140deg,#ffb03a,#e6007e)}.o3{background:linear-gradient(140deg,#8e2de2,#e91e8c)}
+.search{margin:16px 16px 4px;display:flex;gap:8px}
+.search input{flex:1;padding:14px 16px;border:2px solid #ffc7e2;border-radius:16px;background:#fff;font-size:17px;min-width:0}
+.search select{padding:0 10px;border:2px solid #ffc7e2;border-radius:16px;background:#fff;font-weight:700;color:var(--deep)}
+h2{margin:24px 18px 12px;color:var(--deep);font-size:24px}
+h2 small{display:block;font-size:14px;color:#8a4a6d;font-weight:700;margin-top:2px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;padding:0 16px}
+.cat{background:#fff;border:2px solid #ffd1e8;border-radius:22px;padding:17px 4px;text-align:center;font-size:17px;font-weight:800;color:var(--ink);box-shadow:0 8px 20px rgba(184,0,107,.10);transition:.2s}
+.cat .em{display:block;font-size:38px;margin-bottom:6px}
+.cat small{display:block;color:#b06a8f;font-size:12px;margin-top:3px}
+.cat.active{background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;border-color:var(--pink);transform:translateY(-3px)}
+.cat.active small{color:#ffe3f2}
+.rail{display:flex;gap:13px;overflow-x:auto;padding:4px 16px 14px;scroll-snap-type:x mandatory}
+.rail .card{min-width:205px;max-width:205px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:0 16px}
+.card{background:#fff;border-radius:22px;overflow:hidden;border:2px solid #ffe3f2;box-shadow:0 10px 24px rgba(184,0,107,.10);display:flex;flex-direction:column;position:relative;animation:pop .35s ease}
+.thumb{height:158px;display:flex;align-items:center;justify-content:center;font-size:76px;background:radial-gradient(circle at 30% 20%,#fff,#ffe3f2 55%,#ffc7e2);cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sale{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:3px 11px;font-size:13px;z-index:2;box-shadow:0 6px 14px rgba(230,0,0,.35)}
+.hot{position:absolute;top:10px;inset-inline-end:10px;background:linear-gradient(135deg,#ffb03a,#ff7a00);color:#fff;font-weight:900;border-radius:99px;padding:3px 11px;font-size:13px;z-index:2}
+.fav{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(255,255,255,.92);border-radius:99px;width:40px;height:40px;font-size:20px;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.card .b{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card h3{font-size:18px;cursor:pointer}.tag{align-self:flex-start;background:var(--soft);color:var(--deep);border-radius:99px;padding:2px 11px;font-size:13px;font-weight:800}
+.stars{color:#ffb03a;font-size:14px;letter-spacing:1px}
+.price{color:var(--deep);font-size:22px;font-weight:900}.old{color:#b06a8f;text-decoration:line-through;font-size:15px;font-weight:700;margin-inline-start:6px}
+.add{margin-top:auto;background:linear-gradient(135deg,var(--pink),var(--deep));color:#fff;padding:12px;border-radius:14px;font-weight:800;font-size:16px}
+.add:active{transform:scale(.97)}
+.empty{grid-column:1/-1;text-align:center;padding:34px;color:#8a4a6d;font-size:18px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 16px}
+.why div{background:#fff;border:2px solid #ffe3f2;border-radius:20px;padding:16px 8px;text-align:center;font-weight:800}
+.why span{display:block;font-size:32px;margin-bottom:6px}.why small{color:#8a4a6d;font-weight:700}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:0 16px}
+.review{background:#fff;border:2px solid #ffe3f2;border-radius:20px;padding:17px}
+.review p{color:#6d3555;line-height:1.8;margin:7px 0}.review b{color:var(--deep)}
+.panel{margin:16px;background:#fff;border:2px dashed #ff9ecb;border-radius:24px;padding:19px;box-shadow:0 12px 28px rgba(184,0,107,.08)}
+.panel h3{color:var(--deep);margin-bottom:6px;font-size:22px}
+.panel .hint{color:#8a4a6d;line-height:1.7;margin-bottom:8px}
+.panel input,.panel select,.panel textarea{width:100%;padding:12px;border:2px solid #ffc7e2;border-radius:12px;margin:6px 0;background:#fff7fb}
+.panel .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#imgPreview{display:none;width:100%;max-height:230px;object-fit:cover;border-radius:16px;margin:8px 0;border:2px solid #ffd1e8}
+.filebtn{display:block;text-align:center;background:var(--soft);color:var(--deep);font-weight:900;padding:15px;border-radius:15px;margin:8px 0;cursor:pointer;border:2px dashed #ff9ecb}
+.manage{display:grid;gap:9px;margin-top:14px}
+.mrow{display:flex;align-items:center;gap:10px;background:#fff7fb;border:1.5px solid #ffe3f2;border-radius:15px;padding:9px}
+.mrow img,.mrow .mi{width:52px;height:52px;border-radius:12px;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--soft);flex:none}
+.mrow .mt{flex:1;min-width:0}.mrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow small{color:var(--deep);font-weight:800}
+.mrow button{padding:9px 12px;border-radius:11px;font-weight:800}
+.editb{background:var(--soft);color:var(--deep)}.delb{background:#ffe1e1;color:#a10000}
+.pay{margin:16px;background:linear-gradient(150deg,#fff,#ffe9e9);border:3px solid #ffb3b3;border-radius:24px;padding:21px;text-align:center;box-shadow:0 12px 28px rgba(230,0,0,.12)}
+.pay h3{color:var(--red);font-size:25px;margin-bottom:8px}
+.pay .num{font-size:31px;font-weight:900;letter-spacing:1px;color:var(--ink);direction:ltr;margin:12px 0}
+.paybtn{background:linear-gradient(135deg,#ff2b2b,var(--red));color:#fff;padding:14px 26px;border-radius:16px;font-weight:900;font-size:18px;margin-top:10px;display:inline-block;text-decoration:none}
+.pay .num{cursor:pointer;background:#fff;border:2px dashed #ffb3b3;border-radius:16px;padding:10px}
+.pay input{width:min(280px,100%);padding:13px;border:2px solid #ffb3b3;border-radius:14px;text-align:center;font-size:19px;font-weight:800;margin-top:12px;background:#fff}
+.btn.red{background:linear-gradient(135deg,#ff2b2b,var(--red));box-shadow:0 10px 24px rgba(230,0,0,.3)}
+.clickable{cursor:pointer}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}
+.steps div{background:#fff;border-radius:16px;padding:13px 7px;font-weight:800;border:1.5px solid #ffd1d1}
+.steps span{display:block;font-size:27px;margin-bottom:5px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.97);border-top:2px solid #ffd1e8;display:flex;justify-content:center;gap:5px;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}
+nav button{background:var(--soft);color:var(--deep);padding:11px 15px;border-radius:99px;font-weight:900;font-size:15px;position:relative}
+dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(61,10,42,.55)}
+.dlg{padding:21px}.dlg h3{color:var(--deep);font-size:23px;margin-bottom:12px}
+.dlg input,.dlg textarea{width:100%;padding:12px;border:2px solid #ffc7e2;border-radius:12px;margin:5px 0;background:#fff7fb}
+.pimg{width:100%;height:300px;object-fit:cover;border-radius:18px;display:block}
+.pemoji{height:230px;display:flex;align-items:center;justify-content:center;font-size:120px;background:radial-gradient(circle at 30% 20%,#fff,#ffe3f2 55%,#ffc7e2);border-radius:18px}
+.desc{color:#6d3555;line-height:1.9;margin:10px 0}
+.qty{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0}
+.qty button{width:46px;height:46px;border-radius:99px;background:var(--soft);color:var(--deep);font-size:24px;font-weight:900}
+.qty b{font-size:23px;min-width:34px;text-align:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffe3f2;font-size:16px}
+.row .rn{flex:1}.row small{color:#8a4a6d}
+.miniqty{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:99px;padding:3px 8px}
+.miniqty button{background:none;color:var(--deep);font-weight:900;font-size:18px}
+.total{font-size:21px;font-weight:900;color:var(--deep)}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-weight:800;display:none;z-index:60;max-width:92vw;text-align:center}
+footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-height:1.9}
+html.public #login,html.public #owner,html.public #logoutBtn,html.public #ownerNavBtn{display:none!important}
+html.public #app{display:block}
+html.public #bottomNav{display:flex!important}
+@media(max-width:620px){.cats{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}.logo{font-size:20px}.iconbtn{padding:8px 9px;font-size:13px}.offers{grid-template-columns:1fr}.panel .two{grid-template-columns:1fr}nav button{padding:10px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<section id="login"><div class="login-card">
+<img src="cover.jpg" alt="Ranosha Store">
+<div class="login-body">
+<h1>👑 Ranosha Store</h1><p>كل ما تحتاجينه في مكان واحد 💄👗🧢👒</p>
+<label for="user">اسم المستخدم</label><input id="user" dir="ltr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="Ranosha" placeholder="Ranosha">
+<label for="pass">كلمة المرور</label><input id="pass" dir="ltr" type="password" inputmode="numeric" autocomplete="current-password" value="18000" placeholder="18000">
+<button class="btn" onclick="doLogin()">تسوقي الآن 🛒</button>
+<div class="err" id="err">اسم المستخدم أو كلمة المرور غير صحيحة، حاولي تاني 💗</div>
+</div></div></section>
+
+<main id="app">
+<header><div class="logo">👑 Ranosha <span>Store</span></div><div class="spacer"></div>
+<button class="iconbtn" onclick="installApp()">📲 تثبيت</button>
+<button class="iconbtn" onclick="showFavs()">❤️<span class="badge" id="favCount">0</span></button>
+<button class="iconbtn" onclick="openCart()">🛒 السلة<span class="badge" id="cartCount">0</span></button>
+<button class="iconbtn" id="logoutBtn" onclick="logout()">خروج</button></header>
+
+<div class="marquee"><div>💗 أهلًا بيكي في Ranosha Store 👑 &nbsp;•&nbsp; روزات 🌹 شنط 👜 ملابس 👗 اكسسوارات 💎 سكين كير 🧴 مكياج 💄 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
+
+<div class="hero"><img src="cover.jpg" alt="Ranosha Store">
+<div class="hero-bar">💗 كل ما تحتاجينه في مكان واحد 💗</div></div>
+
+<div class="offers">
+<div class="offer o1">🔥 عروض الأسبوع<small>خصومات على منتجات مختارة</small></div>
+<div class="offer o2">🎁 هدية مع طلبك<small>اسألي عن هدية Ranosha</small></div>
+<div class="offer o3 clickable" onclick="goPay()" role="button" aria-label="الدفع بفودافون كاش">📱 دفع سهل<small>دوسي هنا للدفع بفودافون كاش</small></div>
+</div>
+
+<div class="search">
+<input id="q" placeholder="🔍 دوري على منتج…" oninput="render()">
+<select id="sort" onchange="render()" aria-label="ترتيب المنتجات">
+<option value="feat">الأميز ✨</option><option value="low">السعر: من الأقل</option>
+<option value="high">السعر: من الأعلى</option><option value="name">بالاسم</option></select>
+</div>
+
+<h2>🛍️ أقسام المتجر<small>اختاري قسمك المفضل</small></h2>
+<div class="cats" id="cats"></div>
+
+<h2>🔥 الأكثر طلبًا<small>منتجات البنات بيحبوها</small></h2>
+<div class="rail" id="rail"></div>
+
+<h2 id="gridTitle">✨ كل المنتجات</h2>
+<div class="grid" id="grid"></div>
+
+<h2>💗 ليه Ranosha Store؟</h2>
+<div class="why">
+<div><span>👑</span>ذوق ملكي<small>اختيارات تناسبك</small></div>
+<div><span>💄</span>كل احتياجاتك<small>في مكان واحد</small></div>
+<div class="clickable" onclick="goPay()" role="button" aria-label="الدفع بفودافون كاش"><span>📱</span>دفع سهل<small>دوسي للدفع بفودافون كاش</small></div>
+<div><span>🎀</span>تغليف حلو<small>يليق بالهدايا</small></div>
+</div>
+
+<h2>⭐ كلام عميلاتنا</h2>
+<div class="reviews">
+<div class="review"><span class="stars">★★★★★</span><p>الحاجة وصلت زي الصورة بالظبط والتغليف كان تحفة 🎀</p><b>عميلة Ranosha 💗</b></div>
+<div class="review"><span class="stars">★★★★★</span><p>أحلى حاجة إني بلاقي كل اللي محتاجاه في مكان واحد 👑</p><b>عميلة Ranosha 💗</b></div>
+<div class="review"><span class="stars">★★★★★</span><p>الدفع بفودافون كاش سهل والطلب بيخلص بسرعة 📱</p><b>عميلة Ranosha 💗</b></div>
+</div>
+
+<section class="pay" id="pay">
+<h3>📱 الدفع بفودافون كاش</h3>
+<p>الرقم مربوط بفودافون كاش 📱 دوسي على الرقم لنسخه، أو اكتبي المبلغ ودوسي «ادفعي دلوقتي» وهيفتح كود التحويل جاهز برقم المتجر والمبلغ، وبعدين ابعتي صورة التحويل مع طلبك 💗</p>
+<div class="num" dir="ltr" title="دوسي لنسخ الرقم" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">01002706837 📋</div>
+<input id="payAmount" type="number" min="5" inputmode="numeric" placeholder="المبلغ بالجنيه">
+<br><a class="paybtn" id="payNow" href="tel:*9*7%23" onclick="return payLink(this)">📱 ادفعي فودافون كاش دلوقتي</a>
+<br><button class="paybtn" style="background:#fff;color:#e60000;border:2px solid #ffb3b3" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">📋 نسخ الرقم</button>
+<div class="steps">
+<div><span>🛒</span>١. اختاري منتجاتك</div>
+<div><span>📱</span>٢. حوّلي فودافون كاش</div>
+<div><span>💗</span>٣. ابعتي الطلب والتحويل</div>
+</div></section>
+
+<div class="panel" id="owner">
+<h3>👑 لوحة صاحبة المتجر</h3>
+<p class="hint">ضيفي منتج جديد بالاسم والسعر والصورة، أو عدّلي وحذفي أي منتج. المنتجات اللي تضيفيها بتتحفظ على الجهاز ده.</p>
+<input id="pName" placeholder="اسم المنتج *">
+<div class="two">
+<input id="pPrice" type="number" min="0" placeholder="السعر بالجنيه *">
+<input id="pOld" type="number" min="0" placeholder="السعر قبل الخصم (اختياري)">
+</div>
+<div class="two">
+<select id="pCat"></select>
+<select id="pBadge"><option value="">من غير علامة</option><option value="جديد ✨">جديد ✨</option><option value="الأكثر طلبًا 🔥">الأكثر طلبًا 🔥</option><option value="عرض 🎁">عرض 🎁</option></select>
+</div>
+<textarea id="pDesc" rows="2" placeholder="وصف المنتج (اختياري)"></textarea>
+<label class="filebtn" for="pImg">📷 اختاري صورة المنتج</label>
+<input id="pImg" type="file" accept="image/*" hidden onchange="pickImg(this)">
+<img id="imgPreview" alt="صورة المنتج">
+<input id="pEmoji" placeholder="أو إيموجي بدل الصورة، مثال 🐰">
+<button class="btn" id="saveBtn" onclick="saveProduct()">➕ إضافة المنتج</button>
+<button class="btn ghost" id="cancelEdit" style="display:none" onclick="resetForm()">إلغاء التعديل</button>
+<h3 style="margin-top:22px">🧾 إدارة المنتجات</h3>
+<div class="manage" id="manage"></div>
+</div>
+
+<footer>👑 Ranosha Store 👑<br>كل ما تحتاجينه في مكان واحد 💄👗🧢👒<br>تسوقي الآن 🛒💗</footer>
+</main>
+
+<nav id="bottomNav" style="display:none">
+<button onclick="goHome()">🏠 الرئيسية</button>
+<button onclick="showFavs()">❤️ المفضلة</button>
+<button onclick="openCart()">🛒 السلة<span class="badge" id="cartCount2">0</span></button>
+<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})">➕ منتج</button>
+<button onclick="goPay()">📱 الدفع</button>
+</nav>
+
+<dialog id="productDlg"><div class="dlg" id="productBody"></div></dialog>
+
+<dialog id="cartDlg"><div class="dlg">
+<h3>🛒 سلة التسوق</h3><div id="cartItems"></div>
+<div class="row total"><span>الإجمالي</span><span id="cartTotal">0ج</span></div>
+<p style="margin:12px 0;text-align:center;font-weight:800;color:#e60000">📱 الدفع بفودافون كاش على: <span dir="ltr" class="clickable" title="دوسي لنسخ الرقم" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">01002706837 📋</span></p>
+<a class="btn red" id="cartPay" href="tel:*9*7%23" onclick="return payLink(this,true)" style="display:block;text-align:center;text-decoration:none">📱 ادفعي فودافون كاش دلوقتي</a>
+<input id="cName" placeholder="اسمك">
+<input id="cPhone" inputmode="tel" placeholder="رقم موبايلك">
+<textarea id="cAddr" rows="2" placeholder="العنوان / ملحوظة على الطلب"></textarea>
+<button class="btn green" onclick="sendWhats()">💬 إرسال الطلب واتساب</button>
+<button class="btn" onclick="copyOrder()">📋 نسخ الطلب</button>
+<button class="btn ghost" onclick="cartDlg.close()">إغلاق</button>
+</div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const VF="01002706837", WA="201002706837";
+const CATS=[["الكل","🏠"],["روزات","🌹"],["شنط","👜"],["ملابس","👗"],["اكسسوارات","💎"],["سكين كير","🧴"],["مكياج","💄"],["المفضلة","❤️"]];
+const SEED=[
+{id:"rabbit",name:"أرنب",price:100,old:150,cat:"اكسسوارات",emoji:"🐰",img:"product-rabbit.jpg",badge:"الأكثر طلبًا 🔥",desc:"أرنب فرو ناعم وكيوت، هدية حلوة لأي بنوتة 🐰💗"},
+{id:"disaar",name:"أساس ديزار",price:150,old:200,cat:"مكياج",emoji:"💄",img:"product-disaar.jpg",badge:"عرض 🎁",desc:"كريم أساس ديزار بفيتامين C — أساس وتفتيح وواقي من الشمس 3×1 ✨"},
+{id:"device",name:"جهاز شفط دهون",price:150,old:220,cat:"سكين كير",emoji:"✨",img:"product-device.jpg",badge:"جديد ✨",desc:"جهاز شفط دهون وتنضيف البشرة والرؤوس السوداء لبشرة صافية وناعمة ✨"},
+{id:"s1",name:"بوكيه روزات وردي",price:250,old:320,cat:"روزات",emoji:"🌹",badge:"الأكثر طلبًا 🔥",desc:"بوكيه روزات وردي شيك يليق بأحلى هدية 🌹"},
+{id:"s2",name:"روزة حمراء فاخرة",price:80,cat:"روزات",emoji:"🌹",desc:"روزة حمراء فاخرة بتغليف أنيق ❤️"},
+{id:"s3",name:"شنطة يد سوداء أنيقة",price:650,old:800,cat:"شنط",emoji:"👜",badge:"عرض 🎁",desc:"شنطة يد سوداء أنيقة بسلسلة ذهبية 👜✨"},
+{id:"s4",name:"شنطة كروس وردي",price:420,cat:"شنط",emoji:"👛",desc:"شنطة كروس وردي عملية وخفيفة لكل يوم 👛"},
+{id:"s5",name:"فستان سهرة وردي",price:850,old:1100,cat:"ملابس",emoji:"👗",badge:"جديد ✨",desc:"فستان سهرة وردي يخطف العين 👗💗"},
+{id:"s6",name:"طقم كاجوال صيفي",price:540,cat:"ملابس",emoji:"👚",desc:"طقم كاجوال صيفي مريح وشيك 👚"},
+{id:"s7",name:"سلسلة ذهبية",price:380,old:460,cat:"اكسسوارات",emoji:"💎",desc:"سلسلة ذهبية رقيقة تليق على كل حاجة 💎"},
+{id:"s8",name:"حلق لؤلؤ",price:150,cat:"اكسسوارات",emoji:"✨",desc:"حلق لؤلؤ أنيق للمناسبات والخروجات ✨"},
+{id:"s9",name:"كريم ترطيب البشرة",price:220,cat:"سكين كير",emoji:"🧴",desc:"كريم ترطيب عميق لبشرة ناعمة طول اليوم 🧴"},
+{id:"s10",name:"سيروم فيتامين C",price:310,old:390,cat:"سكين كير",emoji:"💧",badge:"الأكثر طلبًا 🔥",desc:"سيروم فيتامين C لنضارة وتفتيح البشرة 💧✨"},
+{id:"s11",name:"روج وردي مات",price:180,cat:"مكياج",emoji:"💄",desc:"روج وردي مات ثابت ولونه يجنن 💄"},
+{id:"s12",name:"باليت ظلال عيون",price:290,old:360,cat:"مكياج",emoji:"🎨",desc:"باليت ظلال عيون بألوان تناسب كل اللوكات 🎨"}];
+const $=id=>document.getElementById(id);
+const PUBLIC_MODE=document.documentElement.classList.contains("public");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cat="الكل",editId=null,pickedImg="",dlgQty=1,dlgId=null;
+let cart=JSON.parse(localStorage.getItem("ranosha_cart2")||"{}");
+let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
+let products;
+try{
+  const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
+  if(stored&&localStorage.getItem("ranosha_ver")==="2"){products=stored;}
+  else if(stored){const custom=stored.filter(p=>String(p.id).startsWith("p"));products=[...custom,...SEED];}
+  else products=[...SEED];
+}catch(e){products=[...SEED];}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","2");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+save();
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
+function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
+function goPay(){const t=cartTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"smooth"});}
+function payLink(a,fromCart){let amt=fromCart?cartTotal():Number($("payAmount").value||0);
+if(!amt||amt<=0){amt=cartTotal();}
+if(!amt||amt<=0){toast("اكتبي مبلغ التحويل الأول 💗");$("payAmount").focus();return false;}
+amt=Math.round(amt);
+copyText(VF,"اتنسخ رقم فودافون كاش 📋");
+a.href="tel:*9*7*"+VF+"*"+amt+"%23";
+toast("بيفتح كود تحويل فودافون كاش بمبلغ "+amt+"ج 📱");
+return true;}
+function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").toLowerCase();
+const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
+else{$("err").style.display="block";}}
+function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";
+if(PUBLIC_MODE){["owner","logoutBtn","ownerNavBtn"].forEach(id=>{const el=$(id);if(el)el.remove();});}
+renderCats();render();}
+function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
+$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
+$("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
+function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:products.filter(p=>p.cat===c).length;}
+function renderCats(){$("cats").innerHTML=CATS.map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
+$("pCat").innerHTML=CATS.slice(1,7).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
+function setCat(n){cat=n;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function goHome(){cat="الكل";$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
+function showFavs(){setCat("المفضلة");}
+function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0;}
+function card(p){const d=discount(p),fav=favs.includes(p.id);
+return `<article class="card">
+${d?`<span class="sale">خصم ${d}%</span>`:""}${p.badge?`<span class="hot">${esc(p.badge)}</span>`:""}
+<div class="thumb" onclick="openProduct('${p.id}')">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:esc(p.emoji||"🛍️")}
+<button class="fav" onclick="event.stopPropagation();toggleFav('${p.id}')" aria-label="المفضلة">${fav?"❤️":"🤍"}</button></div>
+<div class="b"><span class="tag">${esc(p.cat)}</span><h3 onclick="openProduct('${p.id}')">${esc(p.name)}</h3>
+<span class="stars">★★★★★</span>
+<div><span class="price">${p.price}ج</span>${d?`<span class="old">${p.old}ج</span>`:""}</div>
+<button class="add" onclick="addCart('${p.id}',1)">🛒 أضيفي للسلة</button></div></article>`;}
+function render(){const q=$("q").value.trim(),sort=$("sort").value;
+$("gridTitle").textContent=cat==="الكل"?"✨ كل المنتجات":cat==="المفضلة"?"❤️ منتجاتك المفضلة":"✨ قسم "+cat;
+let list=products.filter(p=>(cat==="الكل"||(cat==="المفضلة"?favs.includes(p.id):p.cat===cat))&&(!q||p.name.includes(q)||(p.desc||"").includes(q)));
+if(sort==="low")list=[...list].sort((a,b)=>a.price-b.price);
+if(sort==="high")list=[...list].sort((a,b)=>b.price-a.price);
+if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+$("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":"لسه مفيش منتجات هنا 💗"}</div>`;
+const hot=products.filter(p=>p.badge&&p.badge.includes("الأكثر")).concat(products.filter(p=>discount(p)>=25));
+$("rail").innerHTML=[...new Map(hot.map(p=>[p.id,p])).values()].slice(0,8).map(card).join("");
+renderManage();updateCounts();}
+function updateCounts(){const n=Object.values(cart).reduce((s,x)=>s+x,0);
+$("cartCount").textContent=n;$("cartCount2").textContent=n;$("favCount").textContent=favs.length;}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];save();renderCats();render();toast(favs.includes(id)?"اتضاف للمفضلة ❤️":"اتشال من المفضلة 🤍");}
+function addCart(id,qty){cart[id]=(cart[id]||0)+qty;save();updateCounts();toast("اتضاف للسلة 🛒💗");}
+function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;dlgId=id;dlgQty=1;const d=discount(p);
+$("productBody").innerHTML=`
+${p.img?`<img class="pimg" src="${esc(p.img)}" alt="${esc(p.name)}">`:`<div class="pemoji">${esc(p.emoji||"🛍️")}</div>`}
+<h3 style="margin-top:16px">${esc(p.name)}</h3>
+<span class="tag">${esc(p.cat)}</span> <span class="stars">★★★★★</span>${p.badge?` <span class="tag">${esc(p.badge)}</span>`:""}
+<p class="desc">${esc(p.desc||"منتج مختار بعناية من Ranosha Store 👑💗")}</p>
+<div><span class="price" style="font-size:28px">${p.price}ج</span>${d?`<span class="old">${p.old}ج</span> <span class="sale" style="position:static">خصم ${d}%</span>`:""}</div>
+<div class="qty"><button onclick="chgQty(1)">+</button><b id="dlgQty">1</b><button onclick="chgQty(-1)">−</button></div>
+<button class="btn" onclick="addCart('${p.id}',dlgQty);productDlg.close();openCart()">🛒 أضيفي للسلة وكملي الطلب</button>
+<button class="btn ghost" onclick="toggleFav('${p.id}');openProduct('${p.id}')">${favs.includes(p.id)?"❤️ في المفضلة":"🤍 ضيفي للمفضلة"}</button>
+<button class="btn ghost" onclick="productDlg.close()">إغلاق</button>`;
+$("productDlg").showModal();}
+function chgQty(d){dlgQty=Math.max(1,dlgQty+d);$("dlgQty").textContent=dlgQty;}
+function cartItems(){return Object.entries(cart).map(([id,q])=>({p:products.find(x=>x.id===id),q})).filter(x=>x.p);}
+function cartTotal(){return cartItems().reduce((s,x)=>s+x.p.price*x.q,0);}
+function openCart(){const items=cartItems();
+$("cartItems").innerHTML=items.length?items.map(({p,q})=>`<div class="row">
+<span class="rn">${p.emoji||"🛍️"} ${esc(p.name)}<br><small>${p.price}ج × ${q}</small></span>
+<span class="miniqty"><button onclick="setQty('${p.id}',${q+1})">+</button><b>${q}</b><button onclick="setQty('${p.id}',${q-1})">−</button></span>
+<b>${p.price*q}ج</b></div>`).join("")
+:`<p style="text-align:center;color:#8a4a6d;padding:16px">السلة فاضية 💗 اختاري حاجة تعجبك</p>`;
+$("cartTotal").textContent=cartTotal()+"ج";
+$("cartPay").textContent="📱 ادفعي فودافون كاش دلوقتي"+(cartTotal()>0?" ("+cartTotal()+"ج)":"");
+if(cartTotal()>0)$("payAmount").value=cartTotal();
+if(!$("cartDlg").open)$("cartDlg").showModal();}
+function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();openCart();}
+function orderText(){const items=cartItems();
+let t="طلب جديد من Ranosha Store 👑💗\n"+items.map(({p,q})=>`- ${p.name} × ${q} = ${p.price*q}ج`).join("\n")
++`\nالإجمالي: ${cartTotal()}ج\nالدفع: فودافون كاش على رقم ${VF}`;
+const n=$("cName").value.trim(),ph=$("cPhone").value.trim(),a=$("cAddr").value.trim();
+if(n)t+="\nالاسم: "+n;if(ph)t+="\nالموبايل: "+ph;if(a)t+="\nالعنوان/ملحوظة: "+a;
+return t;}
+function copyOrder(){if(!cartItems().length){toast("السلة فاضية 💗");return;}copyText(orderText(),"اتنسخ الطلب 📋💗");}
+function sendWhats(){if(!cartItems().length){toast("السلة فاضية 💗");return;}
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(orderText()),"_blank");}
+function pickImg(input){const f=input.files[0];if(!f)return;
+const img=new Image(),url=URL.createObjectURL(f);
+img.onload=()=>{const max=800,sc=Math.min(1,max/Math.max(img.width,img.height));
+const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+pickedImg=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(url);
+$("imgPreview").src=pickedImg;$("imgPreview").style.display="block";toast("اتضافت صورة المنتج 📷💗");};
+img.src=url;}
+function resetForm(){editId=null;pickedImg="";["pName","pPrice","pOld","pDesc","pEmoji"].forEach(i=>$(i).value="");
+$("pImg").value="";$("imgPreview").style.display="none";$("saveBtn").textContent="➕ إضافة المنتج";$("cancelEdit").style.display="none";}
+function saveProduct(){const name=$("pName").value.trim(),price=Number($("pPrice").value),old=Number($("pOld").value)||0;
+if(!name||$("pPrice").value===""||price<0){toast("اكتبي اسم المنتج وسعره 💗");return;}
+const data={name,price,old:old>price?old:0,cat:$("pCat").value,badge:$("pBadge").value,
+desc:$("pDesc").value.trim(),emoji:$("pEmoji").value.trim()||"🛍️"};
+if(pickedImg)data.img=pickedImg;
+if(editId){const p=products.find(x=>x.id===editId);Object.assign(p,data);if(!pickedImg&&$("pEmoji").value.trim())delete p.img;toast("اتعدل المنتج ✨");}
+else{products.unshift({id:"p"+Date.now(),...data});toast("اتضاف المنتج ✨💗");}
+resetForm();save();cat="الكل";renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editId=id;pickedImg="";
+$("pName").value=p.name;$("pPrice").value=p.price;$("pOld").value=p.old||"";$("pCat").value=p.cat;
+$("pBadge").value=p.badge||"";$("pDesc").value=p.desc||"";$("pEmoji").value=p.emoji||"";
+if(p.img){$("imgPreview").src=p.img;$("imgPreview").style.display="block";}else $("imgPreview").style.display="none";
+$("saveBtn").textContent="💾 حفظ التعديل";$("cancelEdit").style.display="block";
+$("owner").scrollIntoView({behavior:"smooth"});}
+function delProduct(id){const p=products.find(x=>x.id===id);
+if(!confirm("تحذفي «"+(p?p.name:"المنتج")+"»؟"))return;
+products=products.filter(x=>x.id!==id);delete cart[id];favs=favs.filter(f=>f!==id);
+save();renderCats();render();toast("اتحذف المنتج");}
+function renderManage(){if(PUBLIC_MODE||!$("manage"))return;$("manage").innerHTML=products.map(p=>`<div class="mrow">
+${p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="mi">${esc(p.emoji||"🛍️")}</span>`}
+<span class="mt"><b>${esc(p.name)}</b><small>${esc(p.cat)} • ${p.price}ج</small></span>
+<button class="editb" onclick="editProduct('${p.id}')">تعديل</button>
+<button class="delb" onclick="delProduct('${p.id}')">حذف</button></div>`).join("");}
+let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});
+function installApp(){if(deferred)deferred.prompt();else toast("من قائمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» 📲");}
+$("hearts").innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7+3)%100}%;font-size:${15+(i%4)*7}px;animation-duration:${11+(i%5)*3}s;animation-delay:${-i*1.7}s">${["💗","🌹","✨","👑"][i%4]}</i>`).join("");
+if(PUBLIC_MODE||sessionStorage.getItem("ranosha_in"))showApp();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>

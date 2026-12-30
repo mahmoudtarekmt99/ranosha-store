@@ -7,6 +7,7 @@
 <meta name="description" content="Ranosha Store — روزات، شنط، ملابس، اكسسوارات، سكين كير ومكياج. كل ما تحتاجينه في مكان واحد.">
 <meta name="theme-color" content="#e91e8c">
 <link rel="manifest" href="manifest.json">
+<script>if(/(^|\/)shop\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has("shop"))document.documentElement.classList.add("public");</script>
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -120,6 +121,9 @@ dialog::backdrop{background:rgba(61,10,42,.55)}
 .total{font-size:21px;font-weight:900;color:var(--deep)}
 .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-weight:800;display:none;z-index:60;max-width:92vw;text-align:center}
 footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-height:1.9}
+html.public #login,html.public #owner,html.public #logoutBtn,html.public #ownerNavBtn{display:none!important}
+html.public #app{display:block}
+html.public #bottomNav{display:flex!important}
 @media(max-width:620px){.cats{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}.logo{font-size:20px}.iconbtn{padding:8px 9px;font-size:13px}.offers{grid-template-columns:1fr}.panel .two{grid-template-columns:1fr}nav button{padding:10px 11px;font-size:13px}}
 </style>
 </head>
@@ -141,7 +145,7 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <button class="iconbtn" onclick="installApp()">📲 تثبيت</button>
 <button class="iconbtn" onclick="showFavs()">❤️<span class="badge" id="favCount">0</span></button>
 <button class="iconbtn" onclick="openCart()">🛒 السلة<span class="badge" id="cartCount">0</span></button>
-<button class="iconbtn" onclick="logout()">خروج</button></header>
+<button class="iconbtn" id="logoutBtn" onclick="logout()">خروج</button></header>
 
 <div class="marquee"><div>💗 أهلًا بيكي في Ranosha Store 👑 &nbsp;•&nbsp; روزات 🌹 شنط 👜 ملابس 👗 اكسسوارات 💎 سكين كير 🧴 مكياج 💄 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
 
@@ -228,7 +232,7 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <button onclick="goHome()">🏠 الرئيسية</button>
 <button onclick="showFavs()">❤️ المفضلة</button>
 <button onclick="openCart()">🛒 السلة<span class="badge" id="cartCount2">0</span></button>
-<button onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})">➕ منتج</button>
+<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})">➕ منتج</button>
 <button onclick="goPay()">📱 الدفع</button>
 </nav>
 
@@ -268,6 +272,7 @@ const SEED=[
 {id:"s11",name:"روج وردي مات",price:180,cat:"مكياج",emoji:"💄",desc:"روج وردي مات ثابت ولونه يجنن 💄"},
 {id:"s12",name:"باليت ظلال عيون",price:290,old:360,cat:"مكياج",emoji:"🎨",desc:"باليت ظلال عيون بألوان تناسب كل اللوكات 🎨"}];
 const $=id=>document.getElementById(id);
+const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cat="الكل",editId=null,pickedImg="",dlgQty=1,dlgId=null;
 let cart=JSON.parse(localStorage.getItem("ranosha_cart2")||"{}");
@@ -296,7 +301,9 @@ function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,""
 const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
 else{$("err").style.display="block";}}
-function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";renderCats();render();}
+function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";
+if(PUBLIC_MODE){["owner","logoutBtn","ownerNavBtn"].forEach(id=>{const el=$(id);if(el)el.remove();});}
+renderCats();render();}
 function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
 $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
 $("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
@@ -393,7 +400,7 @@ function delProduct(id){const p=products.find(x=>x.id===id);
 if(!confirm("تحذفي «"+(p?p.name:"المنتج")+"»؟"))return;
 products=products.filter(x=>x.id!==id);delete cart[id];favs=favs.filter(f=>f!==id);
 save();renderCats();render();toast("اتحذف المنتج");}
-function renderManage(){$("manage").innerHTML=products.map(p=>`<div class="mrow">
+function renderManage(){if(PUBLIC_MODE||!$("manage"))return;$("manage").innerHTML=products.map(p=>`<div class="mrow">
 ${p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="mi">${esc(p.emoji||"🛍️")}</span>`}
 <span class="mt"><b>${esc(p.name)}</b><small>${esc(p.cat)} • ${p.price}ج</small></span>
 <button class="editb" onclick="editProduct('${p.id}')">تعديل</button>
@@ -401,7 +408,7 @@ ${p.img?`<img src="${esc(p.img)}" alt="">`:`<span class="mi">${esc(p.emoji||"�
 let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});
 function installApp(){if(deferred)deferred.prompt();else toast("من قائمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» 📲");}
 $("hearts").innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7+3)%100}%;font-size:${15+(i%4)*7}px;animation-duration:${11+(i%5)*3}s;animation-delay:${-i*1.7}s">${["💗","🌹","✨","👑"][i%4]}</i>`).join("");
-if(sessionStorage.getItem("ranosha_in"))showApp();
+if(PUBLIC_MODE||sessionStorage.getItem("ranosha_in"))showApp();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
