@@ -1,11 +1,11 @@
-<!DOCTYPE html>
 <!-- Public storefront copy of index.html: opens without login; keep in sync with index.html. -->
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranosha Store 👑 | كل ما تحتاجينه في مكان واحد</title>
-<meta name="description" content="Ranosha Store — روزات، شنط، ملابس، اكسسوارات، سكين كير ومكياج. كل ما تحتاجينه في مكان واحد.">
+<meta name="description" content="Ranosha Store — مكياج، سكين كير، أجهزة، اكسسوارات، أدوات منزلية، ألعاب، روزات، شنط وملابس. كل ما تحتاجينه في مكان واحد.">
 <meta name="theme-color" content="#e91e8c">
 <link rel="manifest" href="shop-manifest.json">
 <script>if(/(^|\/)shop\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has("shop"))document.documentElement.classList.add("public");</script>
@@ -33,7 +33,7 @@ button{cursor:pointer;border:0}input,select,textarea{font:inherit}
 .err{display:none;background:#ffe1e1;color:#a10000;padding:10px;border-radius:12px;text-align:center;margin-top:12px;font-weight:700}
 #app{display:none;max-width:1020px;margin:auto;padding-bottom:104px;position:relative;z-index:1}
 header{position:sticky;top:0;z-index:30;background:rgba(255,240,247,.95);backdrop-filter:blur(8px);padding:11px 14px;display:flex;align-items:center;gap:8px;border-bottom:2px solid #ffd1e8}
-.logo{font-size:25px;font-weight:900;color:var(--deep)}.logo span{color:var(--ink)}.spacer{flex:1}
+.logo{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:900;color:var(--deep)}.logo span{color:var(--ink)}.spacer{flex:1}
 .iconbtn{background:#fff;border:2px solid #ffc7e2;border-radius:14px;padding:9px 12px;font-weight:800;color:var(--deep);position:relative;font-size:15px}
 .badge{position:absolute;top:-8px;inset-inline-start:-8px;background:var(--pink);color:#fff;border-radius:99px;padding:1px 8px;font-size:13px}
 .marquee{background:linear-gradient(90deg,var(--deep),var(--pink),var(--deep));color:#fff;font-weight:800;padding:9px 0;overflow:hidden;white-space:nowrap}
@@ -62,9 +62,13 @@ h2 small{display:block;font-size:14px;color:#8a4a6d;font-weight:700;margin-top:2
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:0 16px}
 .card{background:#fff;border-radius:22px;overflow:hidden;border:2px solid #ffe3f2;box-shadow:0 10px 24px rgba(184,0,107,.10);display:flex;flex-direction:column;position:relative;animation:pop .35s ease}
 .thumb{height:158px;display:flex;align-items:center;justify-content:center;font-size:76px;background:radial-gradient(circle at 30% 20%,#fff,#ffe3f2 55%,#ffc7e2);cursor:pointer;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#fff7fb}
 .sale{position:absolute;top:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-weight:900;border-radius:99px;padding:3px 11px;font-size:13px;z-index:2;box-shadow:0 6px 14px rgba(230,0,0,.35)}
 .hot{position:absolute;top:10px;inset-inline-end:10px;background:linear-gradient(135deg,#ffb03a,#ff7a00);color:#fff;font-weight:900;border-radius:99px;padding:3px 11px;font-size:13px;z-index:2}
+.headlogo{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #e9c46a;box-shadow:0 3px 10px rgba(184,0,107,.25)}
+.brandlogo{position:absolute;bottom:8px;inset-inline-start:8px;width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #e9c46a;box-shadow:0 4px 12px rgba(184,0,107,.3);z-index:2}
+.brandmark{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(255,255,255,.88);color:var(--deep);border:1.5px solid #ff9ecb;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:900;z-index:2;direction:ltr}
+.thumb{position:relative}
 .fav{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(255,255,255,.92);border-radius:99px;width:40px;height:40px;font-size:20px;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.15)}
 .card .b{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}
 .card h3{font-size:18px;cursor:pointer}.tag{align-self:flex-start;background:var(--soft);color:var(--deep);border-radius:99px;padding:2px 11px;font-size:13px;font-weight:800}
@@ -109,7 +113,7 @@ dialog{border:0;border-radius:24px;padding:0;width:min(560px,94vw);max-height:92
 dialog::backdrop{background:rgba(61,10,42,.55)}
 .dlg{padding:21px}.dlg h3{color:var(--deep);font-size:23px;margin-bottom:12px}
 .dlg input,.dlg textarea{width:100%;padding:12px;border:2px solid #ffc7e2;border-radius:12px;margin:5px 0;background:#fff7fb}
-.pimg{width:100%;height:300px;object-fit:cover;border-radius:18px;display:block}
+.pimg{width:100%;height:340px;object-fit:contain;background:#fff7fb;border-radius:18px;display:block}
 .pemoji{height:230px;display:flex;align-items:center;justify-content:center;font-size:120px;background:radial-gradient(circle at 30% 20%,#fff,#ffe3f2 55%,#ffc7e2);border-radius:18px}
 .desc{color:#6d3555;line-height:1.9;margin:10px 0}
 .qty{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0}
@@ -126,6 +130,96 @@ html.public #login,html.public #owner,html.public #logoutBtn,html.public #ownerN
 html.public #app{display:block}
 html.public #bottomNav{display:flex!important}
 @media(max-width:620px){.cats{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:repeat(2,1fr)}.logo{font-size:20px}.iconbtn{padding:8px 9px;font-size:13px}.offers{grid-template-columns:1fr}.panel .two{grid-template-columns:1fr}nav button{padding:10px 11px;font-size:13px}}
+
+/* ===== v11 redesign: reference-store layout, Ranosha identity ===== */
+:root{--maroon:#8f0038;--maroon2:#6d002b;--gold:#c9971c;--bg:#f6f3f5;--mut:#8b7d86}
+body{background:var(--bg)}
+.hearts{display:none}
+#app{max-width:1080px;padding-bottom:92px}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:#fff;padding:8px 12px;border-bottom:1px solid #f0e2ea;box-shadow:0 2px 14px rgba(109,0,43,.07)}
+.hside{display:flex;align-items:center;gap:7px}
+.hside.end{justify-content:flex-end}
+.arbtn{background:#fff;border:1.5px solid #eee0e8;border-radius:12px;padding:8px 10px;font-weight:900;color:var(--maroon);display:flex;align-items:center;gap:6px;font-size:14px}
+.arbtn .pf{width:26px;height:26px;border-radius:50%;background:var(--maroon);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.logo{flex-direction:column;gap:1px;font-size:17px;line-height:1.05;text-align:center}
+.logo .headlogo{width:52px;height:52px;border-color:var(--gold)}
+.logo small{color:var(--gold);font-size:11px;font-weight:800}
+.iconbtn{border:1.5px solid #eee0e8;border-radius:12px;padding:9px 11px;color:#333;font-size:17px;background:#fff}
+.iconbtn .badge{background:var(--maroon);top:-7px;inset-inline-start:auto;inset-inline-end:-7px}
+.marquee{background:linear-gradient(90deg,var(--maroon2),var(--maroon),#c2185b,var(--maroon2));font-size:14px;padding:8px 0}
+.hero{margin:14px 14px 12px;border-radius:20px;border:0;box-shadow:0 14px 34px rgba(109,0,43,.20)}
+.hero-bar{background:linear-gradient(135deg,var(--maroon),#c2185b);padding:13px;font-size:18px}
+.offers{margin:0 14px;gap:9px}
+.offer{border-radius:16px;padding:13px 8px;font-size:15px}
+.o1{background:linear-gradient(140deg,#c2185b,var(--maroon2))}.o2{background:linear-gradient(140deg,#e8a33d,#c2185b)}.o3{background:linear-gradient(140deg,#7b1fa2,var(--maroon))}
+.search{margin:14px 14px 2px}
+.search input{border:1.5px solid #ead9e3;border-radius:14px;padding:13px 16px;box-shadow:0 4px 14px rgba(109,0,43,.05)}
+.search select{border:1.5px solid #ead9e3;border-radius:14px;color:var(--maroon)}
+h2{margin:22px 16px 11px;color:#2b1220;font-size:21px;display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:5px;height:24px;border-radius:99px;background:linear-gradient(180deg,#e91e8c,var(--maroon))}
+h2 small{font-size:13px;color:var(--mut)}
+.cats{display:flex;gap:9px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid #ead9e3;border-radius:99px;padding:10px 16px;font-size:15px;box-shadow:0 4px 12px rgba(109,0,43,.05)}
+.cat .em{display:inline;font-size:19px;margin:0}
+.cat small{display:inline;font-size:12px;margin:0;color:var(--mut)}
+.cat.active{background:var(--maroon);border-color:var(--maroon);transform:none;box-shadow:0 8px 18px rgba(143,0,56,.30)}
+.cat.active small{color:#ffd7e8}
+.rail{padding:2px 14px 12px;gap:11px}
+.rail .card{min-width:186px;max-width:186px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px;padding:0 14px}
+.card{border:1px solid #f0e2ea;border-radius:17px;box-shadow:0 6px 20px rgba(43,18,32,.07)}
+.thumb{height:auto;aspect-ratio:1/.92;background:#fff;font-size:70px}
+.thumb img{object-fit:contain;background:#fff}
+.fav{top:9px;bottom:auto;inset-inline-end:auto;inset-inline-start:9px;width:37px;height:37px;font-size:17px;background:rgba(240,238,240,.92);box-shadow:none}
+.sale{top:9px;inset-inline-start:auto;inset-inline-end:9px;background:var(--maroon);font-size:12px;padding:3px 9px}
+.hot{display:none}
+.card .b{padding:12px 13px 13px;gap:3px}
+.card h3{font-size:16.5px;line-height:1.45;color:#241019;min-height:47px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.unit{color:var(--mut);font-size:13px}
+.pricerow{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:5px}
+.price{color:var(--maroon);font-size:20px;letter-spacing:.2px}
+.old{font-size:13px;color:#b79cab}
+.avail{color:#1a9e54;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:5px;margin-top:2px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block}
+.add{flex:none;width:47px;height:47px;border-radius:50%;background:#fff;color:var(--maroon);border:2.2px solid var(--maroon);font-size:27px;font-weight:500;line-height:1;padding:0;margin:0;display:flex;align-items:center;justify-content:center;transition:.15s}
+.add:active{background:var(--maroon);color:#fff;transform:scale(.94)}
+#pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:20px 14px 4px}
+#pager button{min-width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #e3d3dd;color:#333;font-weight:800;font-size:16px;padding:0 10px}
+#pager button.cur{background:var(--maroon);border-color:var(--maroon);color:#fff}
+#pager .dots{color:var(--mut);font-weight:900}
+#pager .goto{display:flex;align-items:center;gap:8px;color:#444;font-weight:700}
+#pager input{width:66px;height:44px;border:1.5px solid var(--maroon);border-radius:10px;text-align:center;font-size:16px;font-weight:800;background:#fff}
+#pager .gobtn{border-radius:12px;background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.why,.reviews{margin:0 14px;padding:0}
+.why div,.review{border:1px solid #f0e2ea;border-radius:17px;box-shadow:0 6px 18px rgba(43,18,32,.05)}
+.pay,.panel{margin:18px 14px;border-radius:20px}
+footer{background:linear-gradient(160deg,var(--maroon),var(--maroon2));color:#ffe3f0;margin-top:26px;padding:30px 18px 34px;border-radius:26px 26px 0 0}
+footer img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);display:block;margin:0 auto 10px;background:#fff}
+footer b{color:#fff;font-size:20px}
+footer .follow{color:#ffd7e8}
+nav{background:#fff;border-top:1px solid #f0e2ea;box-shadow:0 -6px 22px rgba(43,18,32,.09);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:0;justify-content:space-around}
+nav button{flex:1;background:none;color:#555;border-radius:14px;padding:6px 2px;font-size:12.5px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button .ni{font-size:21px;line-height:1.1}
+nav button.active{color:var(--maroon)}
+nav button .badge{background:var(--maroon);top:0;inset-inline-start:auto;inset-inline-end:calc(50% - 24px)}
+.floats{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:14px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.floats a,.floats button{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.floats .wa{background:#25d366;color:#fff}
+.floats .top{background:#fff;color:var(--maroon);border:2px solid #ead9e3;font-weight:900}
+.toast{bottom:96px;background:var(--maroon2)}
+.btn{background:linear-gradient(135deg,#c2185b,var(--maroon))}
+@media(max-width:620px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px;padding:0 11px}
+ .rail .card{min-width:168px;max-width:168px}
+ .price{font-size:17.5px}.add{width:43px;height:43px}
+ .logo{font-size:15px}.logo .headlogo{width:46px;height:46px}
+ .iconbtn{padding:8px 9px;font-size:15px}.arbtn{padding:7px 8px}
+ .offers{grid-template-columns:repeat(3,1fr)}.offer{font-size:13px;padding:11px 4px}
+ .why{grid-template-columns:repeat(2,1fr)}
+ h2{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -142,11 +236,15 @@ html.public #bottomNav{display:flex!important}
 </div></div></section>
 
 <main id="app">
-<header><div class="logo">👑 Ranosha <span>Store</span></div><div class="spacer"></div>
-<button class="iconbtn" onclick="installApp()">📲 تثبيت</button>
-<button class="iconbtn" onclick="showFavs()">❤️<span class="badge" id="favCount">0</span></button>
-<button class="iconbtn" onclick="openCart()">🛒 السلة<span class="badge" id="cartCount">0</span></button>
-<button class="iconbtn" id="logoutBtn" onclick="logout()">خروج</button></header>
+<header>
+<div class="hside"><button class="arbtn" onclick="goHome()" aria-label="الرئيسية"><span class="pf">👤</span>AR</button>
+<button class="iconbtn" onclick="installApp()" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
+<button class="iconbtn" id="logoutBtn" onclick="logout()" title="خروج" aria-label="خروج">↩️</button></div>
+<div class="logo"><img class="headlogo" src="logo.png" alt="Ranosha Store"><div>Ranosha <span>Store</span></div><small>👑 كل ما تحتاجينه في مكان واحد</small></div>
+<div class="hside end"><button class="iconbtn" onclick="document.getElementById('q').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),450)" aria-label="بحث">🔍</button>
+<button class="iconbtn" onclick="showFavs()" aria-label="المفضلة">❤️<span class="badge" id="favCount">0</span></button>
+<button class="iconbtn" onclick="openCart()" aria-label="السلة">🛍️<span class="badge" id="cartCount">0</span></button></div>
+</header>
 
 <div class="marquee"><div>💗 أهلًا بيكي في Ranosha Store 👑 &nbsp;•&nbsp; روزات 🌹 شنط 👜 ملابس 👗 اكسسوارات 💎 سكين كير 🧴 مكياج 💄 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
 
@@ -160,13 +258,13 @@ html.public #bottomNav{display:flex!important}
 </div>
 
 <div class="search">
-<input id="q" placeholder="🔍 دوري على منتج…" oninput="render()">
-<select id="sort" onchange="render()" aria-label="ترتيب المنتجات">
+<input id="q" placeholder="🔍 دوري على منتج…" oninput="page=1;render()">
+<select id="sort" onchange="page=1;render()" aria-label="ترتيب المنتجات">
 <option value="feat">الأميز ✨</option><option value="low">السعر: من الأقل</option>
 <option value="high">السعر: من الأعلى</option><option value="name">بالاسم</option></select>
 </div>
 
-<h2>🛍️ أقسام المتجر<small>اختاري قسمك المفضل</small></h2>
+<h2 id="catsTitle">▦ الفئات<small>اختاري قسمك المفضل</small></h2>
 <div class="cats" id="cats"></div>
 
 <h2>🔥 الأكثر طلبًا<small>منتجات البنات بيحبوها</small></h2>
@@ -174,6 +272,7 @@ html.public #bottomNav{display:flex!important}
 
 <h2 id="gridTitle">✨ كل المنتجات</h2>
 <div class="grid" id="grid"></div>
+<div id="pager"></div>
 
 <h2>💗 ليه Ranosha Store؟</h2>
 <div class="why">
@@ -226,16 +325,24 @@ html.public #bottomNav{display:flex!important}
 <div class="manage" id="manage"></div>
 </div>
 
-<footer>👑 Ranosha Store 👑<br>كل ما تحتاجينه في مكان واحد 💄👗🧢👒<br>تسوقي الآن 🛒💗</footer>
+<footer><img src="logo.png" alt="Ranosha Store"><b>👑 Ranosha Store 👑</b><br>
+<span class="follow">تابعينا للحصول على آخر العروض والخصومات. أفضل المنتجات بأفضل الأسعار 💗</span><br>
+كل ما تحتاجينه في مكان واحد 💄👗🧢👒<br>
+<button class="paybtn" onclick="goPay()">📱 الدفع بفودافون كاش</button></footer>
 </main>
 
 <nav id="bottomNav" style="display:none">
-<button onclick="goHome()">🏠 الرئيسية</button>
-<button onclick="showFavs()">❤️ المفضلة</button>
-<button onclick="openCart()">🛒 السلة<span class="badge" id="cartCount2">0</span></button>
-<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})">➕ منتج</button>
-<button onclick="goPay()">📱 الدفع</button>
+<button data-nav onclick="setNav(this);goHome()"><span class="ni">🏠</span>الرئيسية</button>
+<button data-nav onclick="setNav(this);goCats()"><span class="ni">▦</span>الفئات</button>
+<button data-nav class="active" onclick="setNav(this);goProducts()"><span class="ni">🏪</span>المنتجات</button>
+<button data-nav onclick="setNav(this);showFavs()"><span class="ni">❤️</span>المفضلة<span class="badge" id="favCount2">0</span></button>
+<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})"><span class="ni">➕</span>منتج</button>
+<button data-nav onclick="setNav(this);openCart()"><span class="ni">🛍️</span>السلة<span class="badge" id="cartCount2">0</span></button>
 </nav>
+<div class="floats" id="floats" style="display:none">
+<a class="wa" href="https://wa.me/201002706837?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20Ranosha%20Store%20%F0%9F%91%91" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+</div>
 
 <dialog id="productDlg"><div class="dlg" id="productBody"></div></dialog>
 
@@ -255,9 +362,13 @@ html.public #bottomNav{display:flex!important}
 
 <script>
 const VF="01002706837", WA="201002706837";
-const CATS=[["الكل","🏠"],["روزات","🌹"],["شنط","👜"],["ملابس","👗"],["اكسسوارات","💎"],["سكين كير","🧴"],["مكياج","💄"],["المفضلة","❤️"]];
+const CATS=[["الكل","🏠"],["مكياج","💄"],["سكين كير","🧴"],["أجهزة","⚡"],["اكسسوارات","💎"],["أدوات منزلية","🏠"],["ألعاب","🧸"],["روزات","🌹"],["شنط","👜"],["ملابس","👗"],["المفضلة","❤️"]];
 const SEED=[
-{id:"rabbit",name:"أرنب",price:100,old:150,cat:"اكسسوارات",emoji:"🐰",img:"product-rabbit.jpg",badge:"الأكثر طلبًا 🔥",desc:"أرنب فرو ناعم وكيوت، هدية حلوة لأي بنوتة 🐰💗"},
+{id:"crystal-lamp",name:"أباجورة كريستال",price:150,cat:"أدوات منزلية",emoji:"💡",img:"product-crystal-lamp.jpg",badge:"جديد ✨",desc:"أباجورة كريستال LED بإضاءة ملونة وريموت، شكل شيك يزين أي مكان 💡✨"},
+{id:"kemei",name:"ماكينة كيمي رجالي",price:400,cat:"أجهزة",emoji:"✂️",img:"product-kemei.jpg",badge:"جديد ✨",desc:"ماكينة كيمي رجالي 3 في 1 للحلاقة والتشذيب ✂️"},
+{id:"needle",name:"إبرة بثور",price:8,cat:"سكين كير",emoji:"✨",img:"product-needle.jpg",badge:"جديد ✨",desc:"إبرة بثور لتنضيف البشرة والرؤوس السوداء ✨"},
+{id:"fruit-acids",name:"أحماض فواكه",price:100,cat:"سكين كير",emoji:"🍍",img:"product-fruit-acids.jpg",badge:"جديد ✨",desc:"أحماض فواكه لتقشير وتجديد البشرة 🍍✨"},
+{id:"rabbit",name:"أرنب",price:100,old:150,cat:"ألعاب",emoji:"🐰",img:"product-rabbit.jpg",badge:"الأكثر طلبًا 🔥",desc:"أرنب فرو ناعم وكيوت، هدية حلوة لأي بنوتة 🐰💗"},
 {id:"disaar",name:"أساس ديزار",price:150,old:200,cat:"مكياج",emoji:"💄",img:"product-disaar.jpg",badge:"عرض 🎁",desc:"كريم أساس ديزار بفيتامين C — أساس وتفتيح وواقي من الشمس 3×1 ✨"},
 {id:"device",name:"جهاز شفط دهون",price:150,old:220,cat:"سكين كير",emoji:"✨",img:"product-device.jpg",badge:"جديد ✨",desc:"جهاز شفط دهون وتنضيف البشرة والرؤوس السوداء لبشرة صافية وناعمة ✨"},
 {id:"s1",name:"بوكيه روزات وردي",price:250,old:320,cat:"روزات",emoji:"🌹",badge:"الأكثر طلبًا 🔥",desc:"بوكيه روزات وردي شيك يليق بأحلى هدية 🌹"},
@@ -271,7 +382,105 @@ const SEED=[
 {id:"s9",name:"كريم ترطيب البشرة",price:220,cat:"سكين كير",emoji:"🧴",desc:"كريم ترطيب عميق لبشرة ناعمة طول اليوم 🧴"},
 {id:"s10",name:"سيروم فيتامين C",price:310,old:390,cat:"سكين كير",emoji:"💧",badge:"الأكثر طلبًا 🔥",desc:"سيروم فيتامين C لنضارة وتفتيح البشرة 💧✨"},
 {id:"s11",name:"روج وردي مات",price:180,cat:"مكياج",emoji:"💄",desc:"روج وردي مات ثابت ولونه يجنن 💄"},
-{id:"s12",name:"باليت ظلال عيون",price:290,old:360,cat:"مكياج",emoji:"🎨",desc:"باليت ظلال عيون بألوان تناسب كل اللوكات 🎨"}];
+{id:"s12",name:"باليت ظلال عيون",price:290,old:360,cat:"مكياج",emoji:"🎨",desc:"باليت ظلال عيون بألوان تناسب كل اللوكات 🎨"},
+{"id": "c1", "name": "لعبة الأخطبوط", "price": 300, "cat": "ألعاب", "emoji": "🧸", "img": "product-c01.jpg", "badge": "جديد ✨", "desc": "لعبة الأخطبوط — من قسم ألعاب في Ranosha Store 👑💗"},
+{"id": "c2", "name": "فلوليس 2×1 — كود 12", "price": 150, "cat": "أجهزة", "emoji": "⚡", "img": "product-c02.jpg", "badge": "جديد ✨", "desc": "فلوليس 2×1 — كود 12 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c3", "name": "كبة يدوي — كود 13", "price": 150, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c03.jpg", "badge": "جديد ✨", "desc": "كبة يدوي — كود 13 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c4", "name": "خلاط 1589", "price": 650, "cat": "أجهزة", "emoji": "⚡", "img": "product-c04.jpg", "badge": "جديد ✨", "desc": "خلاط 1589 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c5", "name": "إيرفراير — كود 15", "price": 1250, "cat": "أجهزة", "emoji": "⚡", "img": "product-c05.jpg", "badge": "جديد ✨", "desc": "إيرفراير — كود 15 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c6", "name": "جهاز كيمي", "price": 450, "cat": "أجهزة", "emoji": "⚡", "img": "product-c06.jpg", "badge": "جديد ✨", "desc": "جهاز كيمي — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c7", "name": "كبة USB — كود 18", "price": 120, "cat": "أجهزة", "emoji": "⚡", "img": "product-c07.jpg", "badge": "جديد ✨", "desc": "كبة USB — كود 18 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c8", "name": "مبرد قدم كهربا", "price": 130, "cat": "سكين كير", "emoji": "🧴", "img": "product-c08.jpg", "badge": "جديد ✨", "desc": "مبرد قدم كهربا — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c9", "name": "ألتراسونيك — كود 21", "price": 200, "cat": "سكين كير", "emoji": "🧴", "img": "product-c09.jpg", "badge": "جديد ✨", "desc": "ألتراسونيك — كود 21 — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c10", "name": "جهاز كيمي 4×1 موديل 3024", "price": 350, "cat": "أجهزة", "emoji": "⚡", "img": "product-c10.jpg", "badge": "جديد ✨", "desc": "جهاز كيمي 4×1 موديل 3024 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c11", "name": "جهاز بخار موهير 909", "price": 550, "cat": "أجهزة", "emoji": "⚡", "img": "product-c11.jpg", "badge": "جديد ✨", "desc": "جهاز بخار موهير 909 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c12", "name": "مسدس بابلز — كود 24", "price": 190, "cat": "ألعاب", "emoji": "🧸", "img": "product-c12.jpg", "badge": "جديد ✨", "desc": "مسدس بابلز — كود 24 — من قسم ألعاب في Ranosha Store 👑💗"},
+{"id": "c13", "name": "ماكينة T9 رجالي — كود 25", "price": 380, "cat": "أجهزة", "emoji": "⚡", "img": "product-c13.jpg", "badge": "جديد ✨", "desc": "ماكينة T9 رجالي — كود 25 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c14", "name": "ماكينة كيمي رجالي صفرا — كود 26", "price": 250, "cat": "أجهزة", "emoji": "⚡", "img": "product-c14.jpg", "badge": "جديد ✨", "desc": "ماكينة كيمي رجالي صفرا — كود 26 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c15", "name": "منظم روج بعلبة — كود 27", "price": 95, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c15.jpg", "badge": "جديد ✨", "desc": "منظم روج بعلبة — كود 27 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c16", "name": "جهاز شمع 1×1 — كود 28", "price": 150, "cat": "أجهزة", "emoji": "⚡", "img": "product-c16.jpg", "badge": "جديد ✨", "desc": "جهاز شمع 1×1 — كود 28 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c17", "name": "جهاز شمع 3×1 — كود 29", "price": 250, "cat": "أجهزة", "emoji": "⚡", "img": "product-c17.jpg", "badge": "جديد ✨", "desc": "جهاز شمع 3×1 — كود 29 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c18", "name": "فرشة موهير سودا — كود 30", "price": 450, "cat": "أجهزة", "emoji": "⚡", "img": "product-c18.jpg", "badge": "جديد ✨", "desc": "فرشة موهير سودا — كود 30 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c19", "name": "منظم اكسسوار 3 دور مبطن — كود 31", "price": 280, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c19.jpg", "badge": "جديد ✨", "desc": "منظم اكسسوار 3 دور مبطن — كود 31 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c20", "name": "حلة واكس — كود 32", "price": 250, "cat": "أجهزة", "emoji": "⚡", "img": "product-c20.jpg", "badge": "جديد ✨", "desc": "حلة واكس — كود 32 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c21", "name": "طقم ساعة — كود 33", "price": 230, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c21.jpg", "badge": "جديد ✨", "desc": "طقم ساعة — كود 33 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c22", "name": "آيس رول — كود 34", "price": 70, "cat": "سكين كير", "emoji": "🧴", "img": "product-c22.jpg", "badge": "جديد ✨", "desc": "آيس رول — كود 34 — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c23", "name": "ديرما عادية — كود 35", "price": 40, "cat": "سكين كير", "emoji": "🧴", "img": "product-c23.jpg", "badge": "جديد ✨", "desc": "ديرما عادية — كود 35 — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c24", "name": "غويشة — كود 36", "price": 35, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c24.jpg", "badge": "جديد ✨", "desc": "غويشة — كود 36 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c25", "name": "استشوار موهير 7165", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c25.jpg", "badge": "جديد ✨", "desc": "استشوار موهير 7165 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c26", "name": "فرشة بخار زيت — كود 39", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c26.jpg", "badge": "جديد ✨", "desc": "فرشة بخار زيت — كود 39 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c27", "name": "فواحة لمبة — كود 40", "price": 150, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c27.jpg", "badge": "جديد ✨", "desc": "فواحة لمبة — كود 40 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c28", "name": "مج سادة ديجيتال — كود 41", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c28.jpg", "badge": "جديد ✨", "desc": "مج سادة ديجيتال — كود 41 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c29", "name": "منظم فرش كريستال — كود 42", "price": 120, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c29.jpg", "badge": "جديد ✨", "desc": "منظم فرش كريستال — كود 42 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c30", "name": "منظم بوك اكسسوار كبير — كود 43", "price": 150, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c30.jpg", "badge": "جديد ✨", "desc": "منظم بوك اكسسوار كبير — كود 43 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c31", "name": "مكوة سوكاني 6505", "price": 350, "cat": "أجهزة", "emoji": "⚡", "img": "product-c31.jpg", "badge": "جديد ✨", "desc": "مكوة سوكاني 6505 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c32", "name": "ساعة سمارت 7×1 — كود 54", "price": 550, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c32.jpg", "badge": "جديد ✨", "desc": "ساعة سمارت 7×1 — كود 54 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c33", "name": "مكوة تورنيدو صفيح — كود 45", "price": 1500, "cat": "أجهزة", "emoji": "⚡", "img": "product-c33.jpg", "badge": "جديد ✨", "desc": "مكوة تورنيدو صفيح — كود 45 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c34", "name": "مشط سوكاني 1008", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c34.jpg", "badge": "جديد ✨", "desc": "مشط سوكاني 1008 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c35", "name": "منظم بسيوني — كود 47", "price": 150, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c35.jpg", "badge": "جديد ✨", "desc": "منظم بسيوني — كود 47 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c36", "name": "مكوة ميني — كود 50", "price": 80, "cat": "أجهزة", "emoji": "⚡", "img": "product-c36.jpg", "badge": "جديد ✨", "desc": "مكوة ميني — كود 50 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c37", "name": "مكوة أباظة — كود 48", "price": 1200, "cat": "أجهزة", "emoji": "⚡", "img": "product-c37.jpg", "badge": "جديد ✨", "desc": "مكوة أباظة — كود 48 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c38", "name": "جهاز فور يو", "price": 95, "cat": "سكين كير", "emoji": "🧴", "img": "product-c38.jpg", "badge": "جديد ✨", "desc": "جهاز فور يو — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c39", "name": "طقم مج قهوة 6 قطع — كود 52", "price": 120, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c39.jpg", "badge": "جديد ✨", "desc": "طقم مج قهوة 6 قطع — كود 52 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c40", "name": "طقم روج بي ستار — كود 99", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c40.jpg", "badge": "جديد ✨", "desc": "طقم روج بي ستار — كود 99 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c41", "name": "معطر فم فريش — كود 53", "price": 50, "cat": "سكين كير", "emoji": "🧴", "img": "product-c41.jpg", "badge": "جديد ✨", "desc": "معطر فم فريش — كود 53 — من قسم سكين كير في Ranosha Store 👑💗"},
+{"id": "c42", "name": "ساعة سمارت تلفون — كود 55", "price": 450, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c42.jpg", "badge": "جديد ✨", "desc": "ساعة سمارت تلفون — كود 55 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c43", "name": "إيربودز M10 — كود 56", "price": 250, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c43.jpg", "badge": "جديد ✨", "desc": "إيربودز M10 — كود 56 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c44", "name": "منظم بوك صغير — كود 57", "price": 90, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c44.jpg", "badge": "جديد ✨", "desc": "منظم بوك صغير — كود 57 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c45", "name": "إيربودز آيفون — كود 58", "price": 350, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c45.jpg", "badge": "جديد ✨", "desc": "إيربودز آيفون — كود 58 — من قسم اكسسوارات في Ranosha Store 👑💗"},
+{"id": "c46", "name": "فواحة ميني — كود 59", "price": 80, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c46.jpg", "badge": "جديد ✨", "desc": "فواحة ميني — كود 59 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c47", "name": "ليب جلوس ساندرا — كود 63", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c47.jpg", "badge": "جديد ✨", "desc": "ليب جلوس ساندرا — كود 63 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c48", "name": "ليب أويل ساندرا — كود 64", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c48.jpg", "badge": "جديد ✨", "desc": "ليب أويل ساندرا — كود 64 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c49", "name": "ليب أويل كارلا روز 2044 — كود 65", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c49.jpg", "badge": "جديد ✨", "desc": "ليب أويل كارلا روز 2044 — كود 65 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c50", "name": "ليب جلوس — كود 66", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c50.jpg", "badge": "جديد ✨", "desc": "ليب جلوس — كود 66 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c51", "name": "جلوس ساندرا 117", "price": 70, "cat": "مكياج", "emoji": "💄", "img": "product-c51.jpg", "badge": "جديد ✨", "desc": "جلوس ساندرا 117 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c52", "name": "روج سيفورا — كود 70", "price": 60, "cat": "مكياج", "emoji": "💄", "img": "product-c52.jpg", "badge": "جديد ✨", "desc": "روج سيفورا — كود 70 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c53", "name": "ليب بالم روز جولد — كود 72", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c53.jpg", "badge": "جديد ✨", "desc": "ليب بالم روز جولد — كود 72 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c54", "name": "بلاشر شوجر سحري — كود 71", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c54.jpg", "badge": "جديد ✨", "desc": "بلاشر شوجر سحري — كود 71 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c55", "name": "روج جيلاتين ساندرا — كود 73", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c55.jpg", "badge": "جديد ✨", "desc": "روج جيلاتين ساندرا — كود 73 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c56", "name": "تنت شيجلام — كود 74", "price": 35, "cat": "مكياج", "emoji": "💄", "img": "product-c56.jpg", "badge": "جديد ✨", "desc": "تنت شيجلام — كود 74 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c57", "name": "روج أرت سكين — كود 76", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c57.jpg", "badge": "جديد ✨", "desc": "روج أرت سكين — كود 76 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c58", "name": "تنت روز بيري — كود 75", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c58.jpg", "badge": "جديد ✨", "desc": "تنت روز بيري — كود 75 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c59", "name": "روج استيك جولد بيوتي — كود 77", "price": 60, "cat": "مكياج", "emoji": "💄", "img": "product-c59.jpg", "badge": "جديد ✨", "desc": "روج استيك جولد بيوتي — كود 77 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c60", "name": "روج سايل كارلا — كود 78", "price": 70, "cat": "مكياج", "emoji": "💄", "img": "product-c60.jpg", "badge": "جديد ✨", "desc": "روج سايل كارلا — كود 78 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c61", "name": "روج لاست لوك — كود 79", "price": 70, "cat": "مكياج", "emoji": "💄", "img": "product-c61.jpg", "badge": "جديد ✨", "desc": "روج لاست لوك — كود 79 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c62", "name": "ليب أويل روز جولد — كود 81", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c62.jpg", "badge": "جديد ✨", "desc": "ليب أويل روز جولد — كود 81 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c63", "name": "روج مايت 5107", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c63.jpg", "badge": "جديد ✨", "desc": "روج مايت 5107 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c64", "name": "بلاشر شيجلام سفنجة", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c64.jpg", "badge": "جديد ✨", "desc": "بلاشر شيجلام سفنجة — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c65", "name": "جلوس شيجلام — كود 84", "price": 35, "cat": "مكياج", "emoji": "💄", "img": "product-c65.jpg", "badge": "جديد ✨", "desc": "جلوس شيجلام — كود 84 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c66", "name": "ليب أويل Shine Queen — كود 85", "price": 55, "cat": "مكياج", "emoji": "💄", "img": "product-c66.jpg", "badge": "جديد ✨", "desc": "ليب أويل Shine Queen — كود 85 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c67", "name": "روج شيجلام قطاعي", "price": 35, "cat": "مكياج", "emoji": "💄", "img": "product-c67.jpg", "badge": "جديد ✨", "desc": "روج شيجلام قطاعي — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c68", "name": "بلاشر استيك كارلا روز 2097", "price": 70, "cat": "مكياج", "emoji": "💄", "img": "product-c68.jpg", "badge": "جديد ✨", "desc": "بلاشر استيك كارلا روز 2097 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c69", "name": "روج سايل كارلا مشبح 2057", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c69.jpg", "badge": "جديد ✨", "desc": "روج سايل كارلا مشبح 2057 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c70", "name": "ليب جلوس لاست لوك — كود 89", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c70.jpg", "badge": "جديد ✨", "desc": "ليب جلوس لاست لوك — كود 89 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c71", "name": "روج سايل أحمرات — كود 90", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c71.jpg", "badge": "جديد ✨", "desc": "روج سايل أحمرات — كود 90 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c72", "name": "روج كارلا روز 2053 قطاعي", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c72.jpg", "badge": "جديد ✨", "desc": "روج كارلا روز 2053 قطاعي — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c73", "name": "ليب جلوس روز جولد 194", "price": 55, "cat": "مكياج", "emoji": "💄", "img": "product-c73.jpg", "badge": "جديد ✨", "desc": "ليب جلوس روز جولد 194 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c74", "name": "ليب جلوس ماط ساندرا 574", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c74.jpg", "badge": "جديد ✨", "desc": "ليب جلوس ماط ساندرا 574 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c75", "name": "تنت أم أن — كود 94", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c75.jpg", "badge": "جديد ✨", "desc": "تنت أم أن — كود 94 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c76", "name": "ليب جلوس لاست لوك أنبوبة — كود 95", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c76.jpg", "badge": "جديد ✨", "desc": "ليب جلوس لاست لوك أنبوبة — كود 95 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c77", "name": "بلاشر وات إيفر — كود 96", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c77.jpg", "badge": "جديد ✨", "desc": "بلاشر وات إيفر — كود 96 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c78", "name": "هايلايتر روز جولد 1106", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c78.jpg", "badge": "جديد ✨", "desc": "هايلايتر روز جولد 1106 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c79", "name": "مكوة كيمي 328 — كود 100", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c79.jpg", "badge": "جديد ✨", "desc": "مكوة كيمي 328 — كود 100 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c80", "name": "فواحة فضاء — كود 101", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c80.jpg", "badge": "جديد ✨", "desc": "فواحة فضاء — كود 101 — من قسم أدوات منزلية في Ranosha Store 👑💗"},
+{"id": "c81", "name": "استشوار Politun 5000 — كود 102", "price": 500, "cat": "أجهزة", "emoji": "⚡", "img": "product-c81.jpg", "badge": "جديد ✨", "desc": "استشوار Politun 5000 — كود 102 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c82", "name": "مقص فتلة كهربا 2888", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c82.jpg", "badge": "جديد ✨", "desc": "مقص فتلة كهربا 2888 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c83", "name": "فرشة مكوة ماكس — كود 105", "price": 250, "cat": "أجهزة", "emoji": "⚡", "img": "product-c83.jpg", "badge": "جديد ✨", "desc": "فرشة مكوة ماكس — كود 105 — من قسم أجهزة في Ranosha Store 👑💗"},
+{"id": "c84", "name": "ايشادو مورفي — كود 109", "price": 260, "cat": "مكياج", "emoji": "💄", "img": "product-c84.jpg", "badge": "جديد ✨", "desc": "ايشادو مورفي — كود 109 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c85", "name": "ايشادو نود 88 — كود 110", "price": 290, "cat": "مكياج", "emoji": "💄", "img": "product-c85.jpg", "badge": "جديد ✨", "desc": "ايشادو نود 88 — كود 110 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c86", "name": "ايشادو 56 بريتي — كود 111", "price": 320, "cat": "مكياج", "emoji": "💄", "img": "product-c86.jpg", "badge": "جديد ✨", "desc": "ايشادو 56 بريتي — كود 111 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c87", "name": "ايشادو أم أن 4127", "price": 240, "cat": "مكياج", "emoji": "💄", "img": "product-c87.jpg", "badge": "جديد ✨", "desc": "ايشادو أم أن 4127 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c88", "name": "ايشادو شيجلام 23 لون — كود 113", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c88.jpg", "badge": "جديد ✨", "desc": "ايشادو شيجلام 23 لون — كود 113 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c89", "name": "بلاشر جولد بيوتي 6 لون — كود 115", "price": 120, "cat": "مكياج", "emoji": "💄", "img": "product-c89.jpg", "badge": "جديد ✨", "desc": "بلاشر جولد بيوتي 6 لون — كود 115 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c90", "name": "باليت هدي بيوتي — كود 116", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c90.jpg", "badge": "جديد ✨", "desc": "باليت هدي بيوتي — كود 116 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c91", "name": "كتاب ميكب — كود 117", "price": 550, "cat": "مكياج", "emoji": "💄", "img": "product-c91.jpg", "badge": "جديد ✨", "desc": "كتاب ميكب — كود 117 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c92", "name": "ايشادو بريتي 35 لون 9544", "price": 200, "cat": "مكياج", "emoji": "💄", "img": "product-c92.jpg", "badge": "جديد ✨", "desc": "ايشادو بريتي 35 لون 9544 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c93", "name": "ايشادو 56 لون مايت سينما — كود 118", "price": 220, "cat": "مكياج", "emoji": "💄", "img": "product-c93.jpg", "badge": "جديد ✨", "desc": "ايشادو 56 لون مايت سينما — كود 118 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c94", "name": "ايشادو 35 لون نيكد — كود 122", "price": 190, "cat": "مكياج", "emoji": "💄", "img": "product-c94.jpg", "badge": "جديد ✨", "desc": "ايشادو 35 لون نيكد — كود 122 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c95", "name": "ايشادو روبي روز 102", "price": 250, "cat": "مكياج", "emoji": "💄", "img": "product-c95.jpg", "badge": "جديد ✨", "desc": "ايشادو روبي روز 102 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c96", "name": "ايشادو مايت 80 لون 1336", "price": 250, "cat": "مكياج", "emoji": "💄", "img": "product-c96.jpg", "badge": "جديد ✨", "desc": "ايشادو مايت 80 لون 1336 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c97", "name": "ايشادو مايت شوكلاتة 70 لون 2571", "price": 250, "cat": "مكياج", "emoji": "💄", "img": "product-c97.jpg", "badge": "جديد ✨", "desc": "ايشادو مايت شوكلاتة 70 لون 2571 — من قسم مكياج في Ranosha Store 👑💗"},
+{"id": "c98", "name": "ايشادو مايت 3D 1087", "price": 600, "cat": "مكياج", "emoji": "💄", "img": "product-c98.jpg", "badge": "جديد ✨", "desc": "ايشادو مايت 3D 1087 — من قسم مكياج في Ranosha Store 👑💗"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -281,11 +490,11 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="2"){products=stored;}
-  else if(stored){const custom=stored.filter(p=>String(p.id).startsWith("p"));products=[...custom,...SEED];}
+  if(stored&&localStorage.getItem("ranosha_ver")==="5"){products=stored;}
+  else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","2");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","5");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
@@ -302,7 +511,7 @@ function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,""
 const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
 else{$("err").style.display="block";}}
-function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";
+function showApp(){$("login").style.display="none";$("app").style.display="block";$("bottomNav").style.display="flex";const fl=$("floats");if(fl)fl.style.display="flex";
 if(PUBLIC_MODE){["owner","logoutBtn","ownerNavBtn"].forEach(id=>{const el=$(id);if(el)el.remove();});}
 renderCats();render();}
 function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
@@ -310,32 +519,52 @@ $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
 $("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
 function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:products.filter(p=>p.cat===c).length;}
 function renderCats(){$("cats").innerHTML=CATS.map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
-$("pCat").innerHTML=CATS.slice(1,7).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
-function setCat(n){cat=n;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
-function goHome(){cat="الكل";$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
+$("pCat").innerHTML=CATS.slice(1,-1).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
+function setCat(n){cat=n;page=1;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function goHome(){cat="الكل";page=1;$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
 function showFavs(){setCat("المفضلة");}
 function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0;}
+const fmt=n=>Number(n||0).toFixed(2)+" ج.م";
 function card(p){const d=discount(p),fav=favs.includes(p.id);
 return `<article class="card">
-${d?`<span class="sale">خصم ${d}%</span>`:""}${p.badge?`<span class="hot">${esc(p.badge)}</span>`:""}
-<div class="thumb" onclick="openProduct('${p.id}')">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:esc(p.emoji||"🛍️")}
+${d?`<span class="sale">خصم ${d}%</span>`:""}
+<div class="thumb" onclick="openProduct('${p.id}')">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:esc(p.emoji||"🛍️")+'<img class="brandlogo" src="logo.png" alt="Ranosha Store">'}
 <button class="fav" onclick="event.stopPropagation();toggleFav('${p.id}')" aria-label="المفضلة">${fav?"❤️":"🤍"}</button></div>
-<div class="b"><span class="tag">${esc(p.cat)}</span><h3 onclick="openProduct('${p.id}')">${esc(p.name)}</h3>
-<span class="stars">★★★★★</span>
-<div><span class="price">${p.price}ج</span>${d?`<span class="old">${p.old}ج</span>`:""}</div>
-<button class="add" onclick="addCart('${p.id}',1)">🛒 أضيفي للسلة</button></div></article>`;}
+<div class="b"><h3 onclick="openProduct('${p.id}')">${esc(p.name)}</h3>
+<span class="unit">قطعة · ${esc(p.cat)}</span>
+<div class="pricerow"><div><span class="price">${fmt(p.price)}</span>${d?`<span class="old">${fmt(p.old)}</span>`:""}
+<div class="avail"><i></i>متوفر</div></div>
+<button class="add" onclick="addCart('${p.id}',1)" aria-label="أضيفي للسلة" title="أضيفي للسلة">+</button></div>
+</div></article>`;}
+let page=1,totalPages=1;const PER=24;
+function setNav(btn){document.querySelectorAll("[data-nav]").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}
+function goCats(){$("catsTitle").scrollIntoView({behavior:"smooth"});}
+function goProducts(){$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function gotoPage(n){page=Math.min(Math.max(1,n||1),totalPages);render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function renderPager(total){totalPages=Math.max(1,Math.ceil(total/PER));const el=$("pager");if(!el)return;
+if(totalPages<=1){el.innerHTML="";return;}
+const nums=[...new Set([1,page-1,page,page+1,totalPages].filter(n=>n>=1&&n<=totalPages))].sort((a,b)=>a-b);
+let h=`<button onclick="gotoPage(${page+1})" ${page>=totalPages?"disabled style='opacity:.4'":""} aria-label="التالي">‹</button>`;
+let prev=0;for(const n of nums){if(prev&&n-prev>1)h+=`<span class="dots">…</span>`;
+h+=`<button class="${n===page?"cur":""}" onclick="gotoPage(${n})">${n}</button>`;prev=n;}
+h+=`<button onclick="gotoPage(${page-1})" ${page<=1?"disabled style='opacity:.4'":""} aria-label="السابق">›</button>`;
+h+=`<span class="goto">انتقل إلى: <input id="pageInput" type="number" min="1" max="${totalPages}" value="${page}" inputmode="numeric"><button class="gobtn" onclick="gotoPage(Number(document.getElementById('pageInput').value))">اذهبي</button></span>`;
+el.innerHTML=h;}
 function render(){const q=$("q").value.trim(),sort=$("sort").value;
 $("gridTitle").textContent=cat==="الكل"?"✨ كل المنتجات":cat==="المفضلة"?"❤️ منتجاتك المفضلة":"✨ قسم "+cat;
 let list=products.filter(p=>(cat==="الكل"||(cat==="المفضلة"?favs.includes(p.id):p.cat===cat))&&(!q||p.name.includes(q)||(p.desc||"").includes(q)));
 if(sort==="low")list=[...list].sort((a,b)=>a.price-b.price);
 if(sort==="high")list=[...list].sort((a,b)=>b.price-a.price);
 if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
-$("grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":"لسه مفيش منتجات هنا 💗"}</div>`;
+totalPages=Math.max(1,Math.ceil(list.length/PER));if(page>totalPages)page=totalPages;
+const pageList=list.slice((page-1)*PER,page*PER);
+$("grid").innerHTML=pageList.length?pageList.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":"لسه مفيش منتجات هنا 💗"}</div>`;
+renderPager(list.length);
 const hot=products.filter(p=>p.badge&&p.badge.includes("الأكثر")).concat(products.filter(p=>discount(p)>=25));
 $("rail").innerHTML=[...new Map(hot.map(p=>[p.id,p])).values()].slice(0,8).map(card).join("");
 renderManage();updateCounts();}
 function updateCounts(){const n=Object.values(cart).reduce((s,x)=>s+x,0);
-$("cartCount").textContent=n;$("cartCount2").textContent=n;$("favCount").textContent=favs.length;}
+$("cartCount").textContent=n;$("cartCount2").textContent=n;$("favCount").textContent=favs.length;const f2=$("favCount2");if(f2)f2.textContent=favs.length;}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];save();renderCats();render();toast(favs.includes(id)?"اتضاف للمفضلة ❤️":"اتشال من المفضلة 🤍");}
 function addCart(id,qty){cart[id]=(cart[id]||0)+qty;save();updateCounts();toast("اتضاف للسلة 🛒💗");}
 function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;dlgId=id;dlgQty=1;const d=discount(p);
@@ -344,7 +573,7 @@ ${p.img?`<img class="pimg" src="${esc(p.img)}" alt="${esc(p.name)}">`:`<div clas
 <h3 style="margin-top:16px">${esc(p.name)}</h3>
 <span class="tag">${esc(p.cat)}</span> <span class="stars">★★★★★</span>${p.badge?` <span class="tag">${esc(p.badge)}</span>`:""}
 <p class="desc">${esc(p.desc||"منتج مختار بعناية من Ranosha Store 👑💗")}</p>
-<div><span class="price" style="font-size:28px">${p.price}ج</span>${d?`<span class="old">${p.old}ج</span> <span class="sale" style="position:static">خصم ${d}%</span>`:""}</div>
+<div><span class="price" style="font-size:28px">${fmt(p.price)}</span>${d?`<span class="old">${p.old}ج</span> <span class="sale" style="position:static">خصم ${d}%</span>`:""}</div>
 <div class="qty"><button onclick="chgQty(1)">+</button><b id="dlgQty">1</b><button onclick="chgQty(-1)">−</button></div>
 <button class="btn" onclick="addCart('${p.id}',dlgQty);productDlg.close();openCart()">🛒 أضيفي للسلة وكملي الطلب</button>
 <button class="btn ghost" onclick="toggleFav('${p.id}');openProduct('${p.id}')">${favs.includes(p.id)?"❤️ في المفضلة":"🤍 ضيفي للمفضلة"}</button>
