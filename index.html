@@ -752,7 +752,18 @@ const SEED=[
 {"id": "c300", "name": "ليب استيك نيو نود", "price": 70, "cat": "مكياج", "emoji": "💄", "img": "product-c300.jpg", "badge": "جديد ✨", "desc": "ليب استيك نيو نود — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c301", "name": "كونسيلر روز جولد", "price": 80, "cat": "مكياج", "emoji": "💄", "img": "product-c301.jpg", "badge": "جديد ✨", "desc": "كونسيلر روز جولد — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c302", "name": "كونسيلر نيو نود", "price": 100, "cat": "مكياج", "emoji": "💄", "img": "product-c302.jpg", "badge": "جديد ✨", "desc": "كونسيلر نيو نود — من قسم مكياج في رنوشا ستور 👑"},
-{"id": "c303", "name": "مج شي ان بالطبق", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c303.jpg", "badge": "جديد ✨", "desc": "مج شي ان بالطبق — من قسم أدوات منزلية في رنوشا ستور 👑"}];
+{"id": "c303", "name": "مج شي ان بالطبق", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c303.jpg", "badge": "جديد ✨", "desc": "مج شي ان بالطبق — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c304", "name": "مقشره عريضه", "price": 35, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c304.jpg", "badge": "جديد ✨", "desc": "مقشره عريضه — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c305", "name": "جردل موب سيندرلا كود 3441", "price": 120, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c305.jpg", "badge": "جديد ✨", "desc": "جردل موب سيندرلا كود 3441 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c306", "name": "شرشوبه كينج", "price": 35, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c306.jpg", "badge": "جديد ✨", "desc": "شرشوبه كينج — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c307", "name": "صنيه بلاستك اشكال رمضان كود 3442", "price": 35, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c307.jpg", "badge": "جديد ✨", "desc": "صنيه بلاستك اشكال رمضان كود 3442 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c308", "name": "طقم شاي مضلع تمارا 6*1 كود 3437", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c308.jpg", "badge": "جديد ✨", "desc": "طقم شاي مضلع تمارا 6*1 كود 3437 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c309", "name": "مقص فتله يدوي", "price": 65, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c309.jpg", "badge": "جديد ✨", "desc": "مقص فتله يدوي — من قسم اكسسوارات في رنوشا ستور 👑"},
+{"id": "c310", "name": "كفه مقشه استايل", "price": 50, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c310.jpg", "badge": "جديد ✨", "desc": "كفه مقشه استايل — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c311", "name": "مكنه زبادي سوناي 8 كوب كود 3435", "price": 430, "cat": "أجهزة", "emoji": "⚡", "img": "product-c311.jpg", "badge": "جديد ✨", "desc": "مكنه زبادي سوناي 8 كوب كود 3435 — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c312", "name": "استشوار ماكس 2288", "price": 300, "cat": "أجهزة", "emoji": "⚡", "img": "product-c312.jpg", "badge": "جديد ✨", "desc": "استشوار ماكس 2288 — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c313", "name": "حبل سيلك 30متر", "price": 50, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c313.jpg", "badge": "جديد ✨", "desc": "حبل سيلك 30متر — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c314", "name": "مشبك بلاستك 12ق", "price": 25, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c314.jpg", "badge": "جديد ✨", "desc": "مشبك بلاستك 12ق — من قسم أدوات منزلية في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -762,12 +773,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="92"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="93"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","92");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","93");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
