@@ -675,7 +675,8 @@ const SEED=[
 {"id": "c265", "name": "مقص استالس كبير ذهبي", "price": 140, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c265.jpg", "badge": "جديد ✨", "desc": "مقص استالس كبير ذهبي — من قسم أدوات منزلية في رنوشا ستور 👑"},
 {"id": "c266", "name": "حافظ طعام شنطه 4*1", "price": 300, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c266.jpg", "badge": "جديد ✨", "desc": "حافظ طعام شنطه 4*1 — من قسم أدوات منزلية في رنوشا ستور 👑"},
 {"id": "c267", "name": "صفايه معالق استيل ارنوب كود 3514", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c267.jpg", "badge": "جديد ✨", "desc": "صفايه معالق استيل ارنوب كود 3514 — من قسم أدوات منزلية في رنوشا ستور 👑"},
-{"id": "c268", "name": "مقص 2*1 كود 3515", "price": 60, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c268.jpg", "badge": "جديد ✨", "desc": "مقص 2*1 كود 3515 — من قسم أدوات منزلية في رنوشا ستور 👑"}];
+{"id": "c268", "name": "مقص 2*1 كود 3515", "price": 60, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c268.jpg", "badge": "جديد ✨", "desc": "مقص 2*1 كود 3515 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c269", "name": "اباجوره مكتب استيتش كود 3516", "price": 170, "cat": "أجهزة", "emoji": "⚡", "img": "product-c269.jpg", "badge": "جديد ✨", "desc": "اباجوره مكتب استيتش كود 3516 — من قسم أجهزة في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -685,12 +686,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="64"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="65"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","64");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","65");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
