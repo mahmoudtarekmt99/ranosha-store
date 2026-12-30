@@ -93,7 +93,11 @@ h2 small{display:block;font-size:14px;color:#8a4a6d;font-weight:700;margin-top:2
 .pay{margin:16px;background:linear-gradient(150deg,#fff,#ffe9e9);border:3px solid #ffb3b3;border-radius:24px;padding:21px;text-align:center;box-shadow:0 12px 28px rgba(230,0,0,.12)}
 .pay h3{color:var(--red);font-size:25px;margin-bottom:8px}
 .pay .num{font-size:31px;font-weight:900;letter-spacing:1px;color:var(--ink);direction:ltr;margin:12px 0}
-.paybtn{background:linear-gradient(135deg,#ff2b2b,var(--red));color:#fff;padding:14px 26px;border-radius:16px;font-weight:900;font-size:18px;margin-top:10px}
+.paybtn{background:linear-gradient(135deg,#ff2b2b,var(--red));color:#fff;padding:14px 26px;border-radius:16px;font-weight:900;font-size:18px;margin-top:10px;display:inline-block;text-decoration:none}
+.pay .num{cursor:pointer;background:#fff;border:2px dashed #ffb3b3;border-radius:16px;padding:10px}
+.pay input{width:min(280px,100%);padding:13px;border:2px solid #ffb3b3;border-radius:14px;text-align:center;font-size:19px;font-weight:800;margin-top:12px;background:#fff}
+.btn.red{background:linear-gradient(135deg,#ff2b2b,var(--red));box-shadow:0 10px 24px rgba(230,0,0,.3)}
+.clickable{cursor:pointer}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}
 .steps div{background:#fff;border-radius:16px;padding:13px 7px;font-weight:800;border:1.5px solid #ffd1d1}
 .steps span{display:block;font-size:27px;margin-bottom:5px}
@@ -147,7 +151,7 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <div class="offers">
 <div class="offer o1">🔥 عروض الأسبوع<small>خصومات على منتجات مختارة</small></div>
 <div class="offer o2">🎁 هدية مع طلبك<small>اسألي عن هدية Ranosha</small></div>
-<div class="offer o3">📱 دفع سهل<small>فودافون كاش في دقيقة</small></div>
+<div class="offer o3 clickable" onclick="goPay()" role="button" aria-label="الدفع بفودافون كاش">📱 دفع سهل<small>دوسي هنا للدفع بفودافون كاش</small></div>
 </div>
 
 <div class="search">
@@ -170,7 +174,7 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <div class="why">
 <div><span>👑</span>ذوق ملكي<small>اختيارات تناسبك</small></div>
 <div><span>💄</span>كل احتياجاتك<small>في مكان واحد</small></div>
-<div><span>📱</span>دفع سهل<small>بفودافون كاش</small></div>
+<div class="clickable" onclick="goPay()" role="button" aria-label="الدفع بفودافون كاش"><span>📱</span>دفع سهل<small>دوسي للدفع بفودافون كاش</small></div>
 <div><span>🎀</span>تغليف حلو<small>يليق بالهدايا</small></div>
 </div>
 
@@ -183,9 +187,11 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 
 <section class="pay" id="pay">
 <h3>📱 الدفع بفودافون كاش</h3>
-<p>حوّلي قيمة الطلب على الرقم ده، وبعدين ابعتي صورة التحويل مع طلبك 💗</p>
-<div class="num" dir="ltr">01002706837</div>
-<button class="paybtn" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">📋 نسخ الرقم</button>
+<p>الرقم مربوط بفودافون كاش 📱 دوسي على الرقم لنسخه، أو اكتبي المبلغ ودوسي «ادفعي دلوقتي» وهيفتح كود التحويل جاهز برقم المتجر والمبلغ، وبعدين ابعتي صورة التحويل مع طلبك 💗</p>
+<div class="num" dir="ltr" title="دوسي لنسخ الرقم" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">01002706837 📋</div>
+<input id="payAmount" type="number" min="5" inputmode="numeric" placeholder="المبلغ بالجنيه">
+<br><a class="paybtn" id="payNow" href="tel:*9*7%23" onclick="return payLink(this)">📱 ادفعي فودافون كاش دلوقتي</a>
+<br><button class="paybtn" style="background:#fff;color:#e60000;border:2px solid #ffb3b3" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">📋 نسخ الرقم</button>
 <div class="steps">
 <div><span>🛒</span>١. اختاري منتجاتك</div>
 <div><span>📱</span>٢. حوّلي فودافون كاش</div>
@@ -223,7 +229,7 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <button onclick="showFavs()">❤️ المفضلة</button>
 <button onclick="openCart()">🛒 السلة<span class="badge" id="cartCount2">0</span></button>
 <button onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})">➕ منتج</button>
-<button onclick="document.getElementById('pay').scrollIntoView({behavior:'smooth'})">📱 الدفع</button>
+<button onclick="goPay()">📱 الدفع</button>
 </nav>
 
 <dialog id="productDlg"><div class="dlg" id="productBody"></div></dialog>
@@ -231,7 +237,8 @@ footer{text-align:center;padding:28px 16px;color:#8a4a6d;font-weight:700;line-he
 <dialog id="cartDlg"><div class="dlg">
 <h3>🛒 سلة التسوق</h3><div id="cartItems"></div>
 <div class="row total"><span>الإجمالي</span><span id="cartTotal">0ج</span></div>
-<p style="margin:12px 0;text-align:center;font-weight:800;color:#e60000">📱 الدفع بفودافون كاش على: <span dir="ltr">01002706837</span></p>
+<p style="margin:12px 0;text-align:center;font-weight:800;color:#e60000">📱 الدفع بفودافون كاش على: <span dir="ltr" class="clickable" title="دوسي لنسخ الرقم" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">01002706837 📋</span></p>
+<a class="btn red" id="cartPay" href="tel:*9*7%23" onclick="return payLink(this,true)" style="display:block;text-align:center;text-decoration:none">📱 ادفعي فودافون كاش دلوقتي</a>
 <input id="cName" placeholder="اسمك">
 <input id="cPhone" inputmode="tel" placeholder="رقم موبايلك">
 <textarea id="cAddr" rows="2" placeholder="العنوان / ملحوظة على الطلب"></textarea>
@@ -276,6 +283,15 @@ function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(produ
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
+function goPay(){const t=cartTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"smooth"});}
+function payLink(a,fromCart){let amt=fromCart?cartTotal():Number($("payAmount").value||0);
+if(!amt||amt<=0){amt=cartTotal();}
+if(!amt||amt<=0){toast("اكتبي مبلغ التحويل الأول 💗");$("payAmount").focus();return false;}
+amt=Math.round(amt);
+copyText(VF,"اتنسخ رقم فودافون كاش 📋");
+a.href="tel:*9*7*"+VF+"*"+amt+"%23";
+toast("بيفتح كود تحويل فودافون كاش بمبلغ "+amt+"ج 📱");
+return true;}
 function doLogin(){const u=$("user").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").toLowerCase();
 const p=$("pass").value.replace(/[\s\u200b-\u200f\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 if((u==="ranosha"||u==="رانوشا"||u==="رنوشا")&&p==="18000"){sessionStorage.setItem("ranosha_in","1");showApp();}
@@ -336,6 +352,8 @@ $("cartItems").innerHTML=items.length?items.map(({p,q})=>`<div class="row">
 <b>${p.price*q}ج</b></div>`).join("")
 :`<p style="text-align:center;color:#8a4a6d;padding:16px">السلة فاضية 💗 اختاري حاجة تعجبك</p>`;
 $("cartTotal").textContent=cartTotal()+"ج";
+$("cartPay").textContent="📱 ادفعي فودافون كاش دلوقتي"+(cartTotal()>0?" ("+cartTotal()+"ج)":"");
+if(cartTotal()>0)$("payAmount").value=cartTotal();
 if(!$("cartDlg").open)$("cartDlg").showModal();}
 function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();openCart();}
 function orderText(){const items=cartItems();
