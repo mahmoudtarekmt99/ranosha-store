@@ -774,7 +774,17 @@ const SEED=[
 {"id": "c322", "name": "انسيال سبيكه", "price": 80, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c322.jpg", "badge": "جديد ✨", "desc": "انسيال سبيكه — من قسم اكسسوارات في رنوشا ستور 👑"},
 {"id": "c323", "name": "خاتم سلسله 2دور", "price": 85, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c323.jpg", "badge": "جديد ✨", "desc": "خاتم سلسله 2دور — من قسم اكسسوارات في رنوشا ستور 👑"},
 {"id": "c324", "name": "جهاز مساج so كود 3409", "price": 550, "cat": "أجهزة", "emoji": "⚡", "img": "product-c324.jpg", "badge": "جديد ✨", "desc": "جهاز مساج so كود 3409 — من قسم أجهزة في رنوشا ستور 👑"},
-{"id": "c325", "name": "مكوه ملابس بخار", "price": 600, "cat": "أجهزة", "emoji": "⚡", "img": "product-c325.jpg", "badge": "جديد ✨", "desc": "مكوه ملابس بخار — من قسم أجهزة في رنوشا ستور 👑"}];
+{"id": "c325", "name": "مكوه ملابس بخار", "price": 600, "cat": "أجهزة", "emoji": "⚡", "img": "product-c325.jpg", "badge": "جديد ✨", "desc": "مكوه ملابس بخار — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c326", "name": "طقم بوله نجمه دهبي كود 3412", "price": 90, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c326.jpg", "badge": "جديد ✨", "desc": "طقم بوله نجمه دهبي كود 3412 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c327", "name": "طقم بوله نجمه", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c327.jpg", "badge": "جديد ✨", "desc": "طقم بوله نجمه — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c328", "name": "عرض نونو شامبو 750مل", "price": 200, "cat": "سكين كير", "emoji": "🧴", "img": "product-c328.jpg", "badge": "عرض 🎁", "desc": "عرض نونو شامبو 750مل — من قسم سكين كير في رنوشا ستور 👑"},
+{"id": "c329", "name": "عرض ساعه كاربون+اسوره اية الكرسي كود 3428", "price": 200, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c329.jpg", "badge": "عرض 🎁", "desc": "عرض ساعه كاربون+اسوره اية الكرسي كود 3428 — من قسم اكسسوارات في رنوشا ستور 👑"},
+{"id": "c330", "name": "خلطه الحرير الهنديه امبوبه", "price": 65, "cat": "سكين كير", "emoji": "🧴", "img": "product-c330.jpg", "badge": "جديد ✨", "desc": "خلطه الحرير الهنديه امبوبه — من قسم سكين كير في رنوشا ستور 👑"},
+{"id": "c331", "name": "معطر شعر ايفا", "price": 100, "cat": "برفان", "emoji": "🌸", "img": "product-c331.jpg", "badge": "جديد ✨", "desc": "معطر شعر ايفا — من قسم برفان في رنوشا ستور 👑"},
+{"id": "c332", "name": "طقم توزيع خشب ماسوره", "price": 70, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c332.jpg", "badge": "جديد ✨", "desc": "طقم توزيع خشب ماسوره — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c333", "name": "خلاط ارشا 2200w", "price": 750, "cat": "أجهزة", "emoji": "⚡", "img": "product-c333.jpg", "badge": "جديد ✨", "desc": "خلاط ارشا 2200w — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c334", "name": "هاند بلندر براون بلاستيك 2700w كود 3430", "price": 490, "cat": "أجهزة", "emoji": "⚡", "img": "product-c334.jpg", "badge": "جديد ✨", "desc": "هاند بلندر براون بلاستيك 2700w كود 3430 — من قسم أجهزة في رنوشا ستور 👑"},
+{"id": "c335", "name": "طقم عساف 5*1 كود 3418", "price": 980, "cat": "برفان", "emoji": "🌸", "img": "product-c335.jpg", "badge": "جديد ✨", "desc": "طقم عساف 5*1 كود 3418 — من قسم برفان في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -784,12 +794,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="102"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="103"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","102");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","103");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
