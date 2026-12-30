@@ -649,7 +649,11 @@ const SEED=[
 {"id": "c238", "name": "برفان مسك العروسه", "price": 150, "cat": "برفان", "emoji": "🌸", "img": "product-c238.jpg", "badge": "جديد ✨", "desc": "برفان مسك العروسه — من قسم برفان في رنوشا ستور 👑"},
 {"id": "c239", "name": "مخمريه سيرم مسك ابراق", "price": 150, "cat": "برفان", "emoji": "🌸", "img": "product-c239.jpg", "badge": "جديد ✨", "desc": "مخمريه سيرم مسك ابراق — من قسم برفان في رنوشا ستور 👑"},
 {"id": "c240", "name": "قالب كب كيك", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c240.jpg", "badge": "جديد ✨", "desc": "قالب كب كيك — من قسم أدوات منزلية في رنوشا ستور 👑"},
-{"id": "c241", "name": "طقم صواني تيفال نن استيك كود 3603", "price": 180, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c241.jpg", "badge": "جديد ✨", "desc": "طقم صواني تيفال نن استيك كود 3603 — من قسم أدوات منزلية في رنوشا ستور 👑"}];
+{"id": "c241", "name": "طقم صواني تيفال نن استيك كود 3603", "price": 180, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c241.jpg", "badge": "جديد ✨", "desc": "طقم صواني تيفال نن استيك كود 3603 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c242", "name": "حبل خياميه قماش 5 متر كود 3560", "price": 15, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c242.jpg", "badge": "جديد ✨", "desc": "حبل خياميه قماش 5 متر كود 3560 — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c243", "name": "دلايه خشب رمضان شكل جامع", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c243.jpg", "badge": "جديد ✨", "desc": "دلايه خشب رمضان شكل جامع — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c244", "name": "دلايه خشب رمضان شكل عربيه", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c244.jpg", "badge": "جديد ✨", "desc": "دلايه خشب رمضان شكل عربيه — من قسم زينة رمضان في رنوشا ستور 👑"},
+{"id": "c245", "name": "دلايه خشب شكل قمر مدور كود 3563", "price": 50, "cat": "زينة رمضان", "emoji": "🌙", "img": "product-c245.jpg", "badge": "جديد ✨", "desc": "دلايه خشب شكل قمر مدور كود 3563 — من قسم زينة رمضان في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -659,12 +663,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="39"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="43"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","39");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","43");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
