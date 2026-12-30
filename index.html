@@ -258,26 +258,25 @@ header{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 10px;gap:6px}
   .price{font-size:17.5px}
 }
 
-/* ===== v76 stability: fixed page, vertical scroll only at page level ===== */
+/* ===== v77: banner/animation restored; page itself never drifts sideways ===== */
 html,body{width:100%;max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}
 @supports (overflow:clip){html,body{overflow-x:clip}}
-html{scroll-behavior:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-height:100vh;min-height:100svh;position:relative;touch-action:auto}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;position:relative}
 #login{min-height:100vh;min-height:100svh}
-#app{width:100%;max-width:min(1080px,100%);overflow-x:clip}
+#app{width:100%;max-width:min(1080px,100%);overflow-x:hidden}
+@supports (overflow:clip){#app{overflow-x:clip}}
 main,header,footer,section,.marquee,.hero,.offers,.search,.cats,.rail,.grid,.why,.reviews,.pay,.panel{max-width:100%;min-width:0}
-img{max-width:100%;-webkit-user-drag:none;user-select:none}
-header{position:sticky;top:0;left:0;right:0;width:100%;backdrop-filter:none;-webkit-backdrop-filter:none;transform:translateZ(0)}
+img,video,iframe,table{max-width:100%}
+img{-webkit-user-drag:none;user-select:none}
+header{position:sticky;top:0;left:0;right:0;width:100%;transform:translateZ(0)}
 nav{left:0;right:0;width:100%;max-width:100%;transform:translateZ(0)}
 .floats{transform:translateZ(0)}
-/* No moving banner, card pop, floating hearts, or tap-scale movement. */
-.marquee{white-space:normal;overflow:hidden}
-.marquee div{display:block;animation:none;transform:none;text-align:center;line-height:1.65;padding:0 12px}
-.hearts,.hearts i{display:none!important;animation:none!important}
-.login-card,.card{animation:none!important;transform:none!important}
-.cat,.add{transition:none!important}
-.cat.active,.add:active{transform:none!important}
-/* Reserve image space before load so content cannot jump. */
+/* Moving banner + floating hearts are back (Mahmoud asked to keep them);
+   both are clipped to the viewport so they can never widen the page. */
+.marquee{width:100%;overflow:hidden}
+.hearts{display:block;position:fixed;inset:0;width:100%;overflow:hidden;pointer-events:none}
+/* Reserve image space before load so content cannot jump while scrolling. */
 .login-card>img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover}
 .hero img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover}
 .headlogo,.logo .headlogo,footer img{aspect-ratio:1/1;flex:none}
@@ -291,14 +290,14 @@ nav{left:0;right:0;width:100%;max-width:100%;transform:translateZ(0)}
 .card .b{min-width:0}
 .card h3{min-height:47px}
 .pricerow{min-height:58px}
-/* Horizontal strips stay inside themselves; no scroll chaining to page. */
-.cats,.rail{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:none;scroll-snap-type:none;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
-.rail .card{scroll-snap-align:none;flex:0 0 auto}
+/* Horizontal strips stay inside themselves; no scroll chaining to the page,
+   so vertical scrolling can never pull the page sideways. */
+.cats,.rail{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:none;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.rail .card{flex:0 0 auto}
 dialog{width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);overscroll-behavior:contain}
 .toast{max-width:calc(100vw - 24px)}
 input,select,textarea{font-size:16px}
 @media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
@@ -321,7 +320,7 @@ input,select,textarea{font-size:16px}
 <button class="iconbtn" onclick="installApp()" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
 <button class="iconbtn" id="logoutBtn" onclick="logout()" title="خروج" aria-label="خروج">↩️</button></div>
 <div class="logo"><img class="headlogo" src="logo.png" alt="Ranosha Store" width="512" height="512" decoding="async" draggable="false"><div>Ranosha <span>Store</span></div><small>👑 رنوشا ستور — كل ما تحتاجينه في مكان واحد</small></div>
-<div class="hside end"><button class="iconbtn" onclick="document.getElementById('q').scrollIntoView({behavior:'auto'});setTimeout(()=>document.getElementById('q').focus({preventScroll:true}),0)" aria-label="بحث">🔍</button>
+<div class="hside end"><button class="iconbtn" onclick="document.getElementById('q').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('q').focus(),450)" aria-label="بحث">🔍</button>
 <button class="iconbtn" onclick="showFavs()" aria-label="المفضلة">❤️<span class="badge" id="favCount">0</span></button>
 <button class="iconbtn" onclick="openCart()" aria-label="السلة">🛍️<span class="badge" id="cartCount">0</span></button></div>
 </header>
@@ -416,12 +415,12 @@ input,select,textarea{font-size:16px}
 <button data-nav onclick="setNav(this);goCats()"><span class="ni">▦</span>الفئات</button>
 <button data-nav class="active" onclick="setNav(this);goProducts()"><span class="ni">🏪</span>المنتجات</button>
 <button data-nav onclick="setNav(this);showFavs()"><span class="ni">❤️</span>المفضلة<span class="badge" id="favCount2">0</span></button>
-<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'auto'})"><span class="ni">➕</span>منتج</button>
+<button id="ownerNavBtn" onclick="document.getElementById('owner').scrollIntoView({behavior:'smooth'})"><span class="ni">➕</span>منتج</button>
 <button data-nav onclick="setNav(this);openCart()"><span class="ni">🛍️</span>السلة<span class="badge" id="cartCount2">0</span></button>
 </nav>
 <div class="floats" id="floats" style="display:none">
 <a class="wa" href="https://wa.me/201002706837?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20Ranosha%20Store%20%F0%9F%91%91" target="_blank" rel="noopener" aria-label="واتساب">💬</a>
-<button class="top" onclick="window.scrollTo({top:0,behavior:'auto'})" aria-label="العودة للأعلى">↑</button>
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
 </div>
 
 <dialog id="productDlg"><div class="dlg" id="productBody"></div></dialog>
@@ -723,7 +722,8 @@ const SEED=[
 {"id": "c270", "name": "سبوره وقلم صغيره", "price": 35, "cat": "ألعاب", "emoji": "🧸", "img": "product-c270.jpg", "badge": "جديد ✨", "desc": "سبوره وقلم صغيره — من قسم ألعاب في رنوشا ستور 👑"},
 {"id": "c271", "name": "مبشره كف بلاستيك", "price": 15, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c271.jpg", "badge": "جديد ✨", "desc": "مبشره كف بلاستيك — من قسم أدوات منزلية في رنوشا ستور 👑"},
 {"id": "c272", "name": "سلسله الغزاله فص ابيض", "price": 100, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c272.jpg", "badge": "جديد ✨", "desc": "سلسله الغزاله فص ابيض — من قسم اكسسوارات في رنوشا ستور 👑"},
-{"id": "c273", "name": "سلسله الغزاله فص ازرق", "price": 100, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c273.jpg", "badge": "جديد ✨", "desc": "سلسله الغزاله فص ازرق — من قسم اكسسوارات في رنوشا ستور 👑"}];
+{"id": "c273", "name": "سلسله الغزاله فص ازرق", "price": 100, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c273.jpg", "badge": "جديد ✨", "desc": "سلسله الغزاله فص ازرق — من قسم اكسسوارات في رنوشا ستور 👑"},
+{"id": "c274", "name": "عروسه بوجي", "price": 100, "cat": "ألعاب", "emoji": "🧸", "img": "product-c274.jpg", "badge": "جديد ✨", "desc": "عروسه بوجي — من قسم ألعاب في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -733,16 +733,16 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="67"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="69"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","67");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","69");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
-function goPay(){const t=cartTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"auto"});}
+function goPay(){const t=cartTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"smooth"});}
 function payLink(a,fromCart){let amt=fromCart?cartTotal():Number($("payAmount").value||0);
 if(!amt||amt<=0){amt=cartTotal();}
 if(!amt||amt<=0){toast("اكتبي مبلغ التحويل الأول 💗");$("payAmount").focus();return false;}
@@ -764,9 +764,9 @@ $("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();})
 const isOffer=p=>/عرض|عروض/.test(String(p.name||""))||/عرض|عروض/.test(String(p.badge||""));
 function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:c==="عروض"?products.filter(isOffer).length:products.filter(p=>p.cat===c).length;}
 function renderCats(){$("cats").innerHTML=CATS.filter(([n])=>n==="الكل"||n==="المفضلة"||n==="برفان"||countIn(n)>0).map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)?countIn(n)+" منتج":"قريبًا ✨"}</small></button>`).join("");
-$("pCat").innerHTML=CATS.slice(1,-1).filter(([n])=>n!=="عروض").map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
-function setCat(n){cat=n;page=1;renderCats();render();$("gridTitle").scrollIntoView({behavior:"auto"});}
-function goHome(){cat="الكل";page=1;$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"auto"});}
+{const pc=$("pCat");if(pc)pc.innerHTML=CATS.slice(1,-1).filter(([n])=>n!=="عروض").map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}}
+function setCat(n){cat=n;page=1;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function goHome(){cat="الكل";page=1;$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
 function showFavs(){setCat("المفضلة");}
 function discount(p){return p.old&&p.old>p.price?Math.round((1-p.price/p.old)*100):0;}
 const fmt=n=>Number(n||0).toFixed(2)+" ج.م";
@@ -783,9 +783,9 @@ ${d?`<span class="sale">خصم ${d}%</span>`:""}
 </div></article>`;}
 let page=1,totalPages=1;const PER=24;
 function setNav(btn){document.querySelectorAll("[data-nav]").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}
-function goCats(){$("catsTitle").scrollIntoView({behavior:"auto"});}
-function goProducts(){$("gridTitle").scrollIntoView({behavior:"auto"});}
-function gotoPage(n){page=Math.min(Math.max(1,n||1),totalPages);render();$("gridTitle").scrollIntoView({behavior:"auto"});}
+function goCats(){$("catsTitle").scrollIntoView({behavior:"smooth"});}
+function goProducts(){$("gridTitle").scrollIntoView({behavior:"smooth"});}
+function gotoPage(n){page=Math.min(Math.max(1,n||1),totalPages);render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
 function renderPager(total){totalPages=Math.max(1,Math.ceil(total/PER));const el=$("pager");if(!el)return;
 if(totalPages<=1){el.innerHTML="";return;}
 const nums=[...new Set([1,page-1,page,page+1,totalPages].filter(n=>n>=1&&n<=totalPages))].sort((a,b)=>a-b);
@@ -864,13 +864,13 @@ desc:$("pDesc").value.trim(),emoji:$("pEmoji").value.trim()||"🛍️"};
 if(pickedImg)data.img=pickedImg;
 if(editId){const p=products.find(x=>x.id===editId);Object.assign(p,data);if(!pickedImg&&$("pEmoji").value.trim())delete p.img;toast("اتعدل المنتج ✨");}
 else{products.unshift({id:"p"+Date.now(),...data});toast("اتضاف المنتج ✨💗");}
-resetForm();save();cat="الكل";renderCats();render();$("gridTitle").scrollIntoView({behavior:"auto"});}
+resetForm();save();cat="الكل";renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editId=id;pickedImg="";
 $("pName").value=p.name;$("pPrice").value=p.price;$("pOld").value=p.old||"";$("pCat").value=p.cat;
 $("pBadge").value=p.badge||"";$("pDesc").value=p.desc||"";$("pEmoji").value=p.emoji||"";
 if(p.img){$("imgPreview").src=p.img;$("imgPreview").style.display="block";}else $("imgPreview").style.display="none";
 $("saveBtn").textContent="💾 حفظ التعديل";$("cancelEdit").style.display="block";
-$("owner").scrollIntoView({behavior:"auto"});}
+$("owner").scrollIntoView({behavior:"smooth"});}
 function delProduct(id){const p=products.find(x=>x.id===id);
 if(!confirm("تحذفي «"+(p?p.name:"المنتج")+"»؟"))return;
 products=products.filter(x=>x.id!==id);delete cart[id];favs=favs.filter(f=>f!==id);
@@ -882,6 +882,7 @@ ${p.img?`<img src="${esc(p.img)}" alt="" width="52" height="52" loading="lazy" d
 <button class="delb" onclick="delProduct('${p.id}')">حذف</button></div>`).join("");}
 let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});
 function installApp(){if(deferred)deferred.prompt();else toast("من قائمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» 📲");}
+$("hearts").innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*61)%100}%;font-size:${14+(i%4)*6}px;animation-duration:${9+(i%5)*3}s;animation-delay:${-i*1.3}s">💗</i>`).join("");
 if(PUBLIC_MODE||sessionStorage.getItem("ranosha_in"))showApp();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
