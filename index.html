@@ -4,7 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رنوشا ستور 👑 | Ranosha Store | كل ما تحتاجينه في مكان واحد</title>
-<meta name="description" content="رنوشا ستور — Ranosha Store — مكياج، سكين كير، أجهزة، اكسسوارات، أدوات منزلية وألعاب. كل ما تحتاجينه في مكان واحد.">
+<meta name="description" content="رنوشا ستور — Ranosha Store — مكياج، سكين كير، برفان، أجهزة، اكسسوارات، أدوات منزلية وألعاب. كل ما تحتاجينه في مكان واحد.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="رنوشا ستور | Ranosha Store">
+<meta property="og:title" content="رنوشا ستور 👑 | Ranosha Store">
+<meta property="og:description" content="كل ما تحتاجينه في مكان واحد 💗 مكياج، سكين كير، برفان، أجهزة، اكسسوارات وأدوات منزلية. تسوقي الآن 👑">
+<meta property="og:image" content="https://mahmoudtarekmt99.github.io/ranosha-store/logo.png">
+<meta property="og:image:alt" content="Ranosha Store">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="رنوشا ستور 👑 | Ranosha Store">
+<meta name="twitter:description" content="كل ما تحتاجينه في مكان واحد 💗 تسوقي الآن 👑">
+<meta name="twitter:image" content="https://mahmoudtarekmt99.github.io/ranosha-store/logo.png">
+<meta name="application-name" content="رنوشا ستور">
+<meta name="apple-mobile-web-app-title" content="رنوشا ستور">
 <meta name="theme-color" content="#e91e8c">
 <link rel="manifest" href="manifest.json">
 <script>if(/(^|\/)shop\.html$/i.test(location.pathname)||new URLSearchParams(location.search).has("shop"))document.documentElement.classList.add("public");</script>
@@ -270,7 +283,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 10px;gap:6px}
 <button class="iconbtn" onclick="openCart()" aria-label="السلة">🛍️<span class="badge" id="cartCount">0</span></button></div>
 </header>
 
-<div class="marquee"><div>💗 أهلًا بيكي في رنوشا ستور 👑 &nbsp;•&nbsp; مكياج 💄 سكين كير 🧴 أجهزة ⚡ اكسسوارات 💎 أدوات منزلية 🏠 ألعاب 🧸 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
+<div class="marquee"><div>💗 أهلًا بيكي في رنوشا ستور 👑 &nbsp;•&nbsp; مكياج 💄 سكين كير 🧴 برفان 🌸 أجهزة ⚡ اكسسوارات 💎 أدوات منزلية 🏠 ألعاب 🧸 &nbsp;•&nbsp; الدفع بفودافون كاش 📱 &nbsp;•&nbsp; كل ما تحتاجينه في مكان واحد 💗 &nbsp;•&nbsp;</div></div>
 
 <div class="hero"><img src="cover.jpg" alt="Ranosha Store">
 <div class="hero-bar">💗 كل ما تحتاجينه في مكان واحد 💗</div></div>
@@ -386,7 +399,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 10px;gap:6px}
 
 <script>
 const VF="01002706837", WA="201002706837";
-const CATS=[["الكل","🏠"],["مكياج","💄"],["سكين كير","🧴"],["أجهزة","⚡"],["اكسسوارات","💎"],["أدوات منزلية","🏠"],["ألعاب","🧸"],["روزات","🌹"],["شنط","👜"],["ملابس","👗"],["المفضلة","❤️"]];
+const CATS=[["الكل","🏠"],["مكياج","💄"],["سكين كير","🧴"],["برفان","🌸"],["أجهزة","⚡"],["اكسسوارات","💎"],["أدوات منزلية","🏠"],["ألعاب","🧸"],["روزات","🌹"],["شنط","👜"],["ملابس","👗"],["المفضلة","❤️"]];
 const SEED=[
 {id:"crystal-lamp",name:"أباجورة كريستال",price:150,cat:"أدوات منزلية",emoji:"💡",img:"product-crystal-lamp.jpg",badge:"جديد ✨",desc:"أباجورة كريستال LED بإضاءة ملونة وريموت، شكل شيك يزين أي مكان 💡✨"},
 {id:"kemei",name:"ماكينة كيمي رجالي",price:400,cat:"أجهزة",emoji:"✂️",img:"product-kemei.jpg",badge:"جديد ✨",desc:"ماكينة كيمي رجالي 3 في 1 للحلاقة والتشذيب ✂️"},
@@ -531,7 +544,7 @@ function logout(){sessionStorage.removeItem("ranosha_in");location.reload();}
 $("pass").addEventListener("keydown",e=>{if(e.key==="Enter")doLogin();});
 $("user").addEventListener("keydown",e=>{if(e.key==="Enter")$("pass").focus();});
 function countIn(c){return c==="الكل"?products.length:c==="المفضلة"?favs.length:products.filter(p=>p.cat===c).length;}
-function renderCats(){$("cats").innerHTML=CATS.filter(([n])=>n==="الكل"||n==="المفضلة"||countIn(n)>0).map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)} منتج</small></button>`).join("");
+function renderCats(){$("cats").innerHTML=CATS.filter(([n])=>n==="الكل"||n==="المفضلة"||n==="برفان"||countIn(n)>0).map(([n,e])=>`<button class="cat ${cat===n?'active':''}" onclick="setCat('${n}')"><span class="em">${e}</span>${n}<small>${countIn(n)?countIn(n)+" منتج":"قريبًا ✨"}</small></button>`).join("");
 $("pCat").innerHTML=CATS.slice(1,-1).map(([n,e])=>`<option value="${n}">${e} ${n}</option>`).join("");}
 function setCat(n){cat=n;page=1;renderCats();render();$("gridTitle").scrollIntoView({behavior:"smooth"});}
 function goHome(){cat="الكل";page=1;$("q").value="";renderCats();render();window.scrollTo({top:0,behavior:"smooth"});}
@@ -571,7 +584,7 @@ if(sort==="high")list=[...list].sort((a,b)=>b.price-a.price);
 if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"ar"));
 totalPages=Math.max(1,Math.ceil(list.length/PER));if(page>totalPages)page=totalPages;
 const pageList=list.slice((page-1)*PER,page*PER);
-$("grid").innerHTML=pageList.length?pageList.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":"لسه مفيش منتجات هنا 💗"}</div>`;
+$("grid").innerHTML=pageList.length?pageList.map(card).join(""):`<div class="empty">${cat==="المفضلة"?"لسه مفيش منتجات في المفضلة ❤️ دوسي على القلب في أي منتج يعجبك":cat==="برفان"?"قسم البرفان جاي قريب 🌸 استني أجمل الروايح في رنوشا ستور 👑":"لسه مفيش منتجات هنا 💗"}</div>`;
 renderPager(list.length);
 const hot=products.filter(p=>p.badge&&p.badge.includes("الأكثر")).concat(products.filter(p=>discount(p)>=25));
 const hotList=[...new Map(hot.map(p=>[p.id,p])).values()].slice(0,8);$("rail").innerHTML=hotList.map(card).join("");$("rail").style.display=hotList.length?"":"none";const rt=$("railTitle");if(rt)rt.style.display=hotList.length?"":"none";
