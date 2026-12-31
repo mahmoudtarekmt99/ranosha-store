@@ -428,16 +428,19 @@ input,select,textarea{font-size:16px}
 
 <dialog id="cartDlg"><div class="dlg">
 <h3>🛒 سلة التسوق</h3><div id="cartItems"></div>
-<div class="row total"><span>الإجمالي</span><span id="cartTotal">0ج</span></div>
+<div class="row"><span>قيمة الطلب</span><span id="cartSubtotal">0ج</span></div>
+<div class="row"><span>ضريبه فودافون كاش (1%)</span><span id="cartTax">0ج</span></div>
+<div class="row total"><span>الاجمالي</span><span id="cartTotal">0ج</span></div>
 <p style="margin:12px 0;text-align:center;font-weight:800;color:#e60000">📱 الدفع بفودافون كاش على: <span dir="ltr" class="clickable" title="دوسي لنسخ الرقم" onclick="copyText('01002706837','اتنسخ رقم فودافون كاش 📋')">01002706837 📋</span></p>
 <a class="btn red" id="cartPay" href="tel:*9*7%23" onclick="return payLink(this,true)" style="display:block;text-align:center;text-decoration:none">📱 ادفعي فودافون كاش دلوقتي</a>
-<input id="cName" placeholder="اسمك">
+<input id="cName" placeholder="اسمك *">
 <input id="cPhone" inputmode="tel" placeholder="رقم موبايلك">
 <textarea id="cAddr" rows="2" placeholder="العنوان / ملحوظة على الطلب"></textarea>
 <button class="btn green" onclick="sendWhats()">💬 إرسال الطلب واتساب</button>
 <button class="btn" onclick="copyOrder()">📋 نسخ الطلب</button>
 <button class="btn ghost" onclick="cartDlg.close()">إغلاق</button>
 </div></dialog>
+<dialog id="invoiceDlg"><div class="dlg" id="invoiceBody"></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -795,18 +798,18 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="103"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="104"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","103");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","104");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
-function goPay(){const t=cartTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"smooth"});}
-function payLink(a,fromCart){let amt=fromCart?cartTotal():Number($("payAmount").value||0);
-if(!amt||amt<=0){amt=cartTotal();}
+function goPay(){const t=grandTotal();if(t>0)$("payAmount").value=t;$("pay").scrollIntoView({behavior:"smooth"});}
+function payLink(a,fromCart){let amt=fromCart?grandTotal():Number($("payAmount").value||0);
+if(!amt||amt<=0){amt=grandTotal();}
 if(!amt||amt<=0){toast("اكتبي مبلغ التحويل الأول 💗");$("payAmount").focus();return false;}
 amt=Math.round(amt);
 copyText(VF,"اتنسخ رقم فودافون كاش 📋");
@@ -873,7 +876,7 @@ renderManage();updateCounts();}
 function updateCounts(){const n=Object.values(cart).reduce((s,x)=>s+x,0);
 $("cartCount").textContent=n;$("cartCount2").textContent=n;$("favCount").textContent=favs.length;const f2=$("favCount2");if(f2)f2.textContent=favs.length;}
 function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];save();renderCats();render();toast(favs.includes(id)?"اتضاف للمفضلة ❤️":"اتشال من المفضلة 🤍");}
-function addCart(id,qty){cart[id]=(cart[id]||0)+qty;save();updateCounts();toast("اتضاف للسلة 🛒💗");}
+function addCart(id,qty){currentOrderNo="";cart[id]=(cart[id]||0)+qty;save();updateCounts();toast("اتضاف للسلة 🛒💗");}
 function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;dlgId=id;dlgQty=1;const d=discount(p);
 $("productBody").innerHTML=`
 ${p.img?`<img class="pimg" src="${esc(p.img)}" alt="${esc(p.name)}" width="800" height="800" decoding="async" draggable="false">`:`<div class="pemoji">${esc(p.emoji||"🛍️")}</div>`}
@@ -889,25 +892,68 @@ $("productDlg").showModal();}
 function chgQty(d){dlgQty=Math.max(1,dlgQty+d);$("dlgQty").textContent=dlgQty;}
 function cartItems(){return Object.entries(cart).map(([id,q])=>({p:products.find(x=>x.id===id),q})).filter(x=>x.p);}
 function cartTotal(){return cartItems().reduce((s,x)=>s+x.p.price*x.q,0);}
+const VF_TAX_RATE=0.01;
+function vfTax(t){return Math.round((t==null?cartTotal():t)*VF_TAX_RATE*2)/2;}
+function grandTotal(){return cartTotal()+vfTax();}
+function fmtMoney(n){return Number.isInteger(n)?String(n):n.toFixed(1);}
+let currentOrderNo="";
+function orderNo(){if(currentOrderNo)return currentOrderNo;const d=new Date();const ymd=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");let seq;try{const k="ranosha_order_seq_"+ymd;seq=(parseInt(localStorage.getItem(k)||"0",10)||0)+1;localStorage.setItem(k,String(seq));}catch(e){seq=Math.floor(Math.random()*900)+100;}currentOrderNo=ymd+String(seq).padStart(3,"0");return currentOrderNo;}
+const SHOP_LINK="https://tiny.cc/ranosha-store";
+function encInv(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function decInv(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function invoiceLink(items,n,ph,a,total,tax,grand){const seedIds=new Set(SEED.map(p=>String(p.id)));
+const o={v:1,o:orderNo(),n:n,i:items.map(({p,q})=>seedIds.has(String(p.id))?[p.id,q,p.price]:[p.id,q,p.price,p.name]),t:total,x:tax,g:grand};
+if(ph)o.ph=ph;if(a)o.a=a;return SHOP_LINK+"#inv="+encInv(o);}
+function showInvoice(){const m=location.hash.match(/^#inv=([A-Za-z0-9_-]+)$/);if(!m)return;let o;try{o=decInv(m[1]);}catch(e){return;}
+if(!o||!Array.isArray(o.i))return;
+const rows=o.i.map((it,i)=>{const p=products.find(x=>String(x.id)===String(it[0]));const name=it[3]||(p?p.name:String(it[0]));
+return `<div class="row"><span class="rn">${i+1}) ${esc(name)}<br><small>الكمية: ${Number(it[1])} &nbsp; السعر: ${fmtMoney(Number(it[2]))} ج.م</small></span><b>${fmtMoney(Number(it[1])*Number(it[2]))}ج</b></div>`;}).join("");
+const pieces=o.i.reduce((s,it)=>s+Number(it[1]||0),0);
+$("invoiceBody").innerHTML=`<h3>🧾 فاتورة الطلب</h3><p style="text-align:center;font-weight:800">رنوشا ستور 👑</p>`
++`<p style="text-align:center">أهلاً بك${o.n?"، "+esc(o.n):""}</p><p style="text-align:center">رقم الطلب: <b>${esc(o.o||"")}</b></p>${rows}`
++`<div class="row"><span>عدد القطع (مجموع الكميات)</span><b>${pieces}</b></div>`
++`<div class="row"><span>قيمة الطلب (الإجمالي)</span><b>${fmtMoney(Number(o.t))}ج</b></div>`
++`<div class="row"><span>ضريبه فودافون كاش</span><b>${fmtMoney(Number(o.x))}ج</b></div>`
++`<div class="row total"><span>الاجمالي</span><b>${fmtMoney(Number(o.g))}ج</b></div>`
++(o.ph?`<p>رقم الموبايل: ${esc(o.ph)}</p>`:"")+(o.a?`<p>العنوان / ملحوظة: ${esc(o.a)}</p>`:"")
++`<p style="text-align:center;margin-top:10px">شكراً لتعاملك معنا 💗</p><button class="btn" onclick="invoiceDlg.close()">إغلاق</button>`;
+if(!$("invoiceDlg").open)$("invoiceDlg").showModal();}
+window.addEventListener("hashchange",showInvoice);
 function openCart(){const items=cartItems();
 $("cartItems").innerHTML=items.length?items.map(({p,q})=>`<div class="row">
 <span class="rn">${p.emoji||"🛍️"} ${esc(p.name)}<br><small>${p.price}ج × ${q}</small></span>
 <span class="miniqty"><button onclick="setQty('${p.id}',${q+1})">+</button><b>${q}</b><button onclick="setQty('${p.id}',${q-1})">−</button></span>
 <b>${p.price*q}ج</b></div>`).join("")
 :`<p style="text-align:center;color:#8a4a6d;padding:16px">السلة فاضية 💗 اختاري حاجة تعجبك</p>`;
-$("cartTotal").textContent=cartTotal()+"ج";
-$("cartPay").textContent="📱 ادفعي فودافون كاش دلوقتي"+(cartTotal()>0?" ("+cartTotal()+"ج)":"");
-if(cartTotal()>0)$("payAmount").value=cartTotal();
+$("cartSubtotal").textContent=fmtMoney(cartTotal())+"ج";
+$("cartTax").textContent=fmtMoney(vfTax())+"ج";
+$("cartTotal").textContent=fmtMoney(grandTotal())+"ج";
+$("cartPay").textContent="📱 ادفعي فودافون كاش دلوقتي"+(grandTotal()>0?" ("+fmtMoney(grandTotal())+"ج)":"");
+if(grandTotal()>0)$("payAmount").value=grandTotal();
 if(!$("cartDlg").open)$("cartDlg").showModal();}
-function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();openCart();}
+function setQty(id,q){currentOrderNo="";if(q<=0)delete cart[id];else cart[id]=q;save();updateCounts();openCart();}
 function orderText(){const items=cartItems();
-let t="طلب جديد من Ranosha Store 👑💗\n"+items.map(({p,q})=>`- ${p.name} × ${q} = ${p.price*q}ج`).join("\n")
-+`\nالإجمالي: ${cartTotal()}ج\nالدفع: فودافون كاش على رقم ${VF}`;
 const n=$("cName").value.trim(),ph=$("cPhone").value.trim(),a=$("cAddr").value.trim();
-if(n)t+="\nالاسم: "+n;if(ph)t+="\nالموبايل: "+ph;if(a)t+="\nالعنوان/ملحوظة: "+a;
+const total=cartTotal(),tax=vfTax(total),grand=total+tax;
+const pieces=items.reduce((s,x)=>s+x.q,0);
+const SEP="────────────────";
+let t="أهلاً بك"+(n?"، "+n:"")+"\n\n"+SEP+"\nملخص الطلب\n"+SEP
++"\nرقم الطلب: *"+orderNo()+"*\nالمتجر: رنوشا ستور\n\nيرجى مراجعة تفاصيل الأصناف أدناه، ثم فتح الرابط في آخر الرسالة.\n\n"
++SEP+"\nالأصناف ("+items.length+")\n"+SEP+"\n"
++items.slice(0,12).map(({p,q},i)=>(i+1)+") "+p.name+"\n   الكمية: "+q+"    السعر: "+fmtMoney(p.price)+" ج.م").join("\n\n");
+if(items.length>12)t+="\n\n… و"+(items.length-12)+" صنفاً إضافياً (غير مدرج هنا لتقليل طول الرسالة)";
+t+="\n\n"+SEP+"\nالمجاميع\n"+SEP
++"\nعدد القطع (مجموع الكميات): *"+pieces+"*"
++"\nقيمة الطلب (الإجمالي): *"+fmtMoney(total)+"*"
++"\nضريبه فودافون كاش "+fmtMoney(tax)
++"\nالاجمالي "+fmtMoney(grand)+"\n"+SEP
++"\nرابط الفاتورة والطلب (اضغط لفتحه):\n"+invoiceLink(items,n,ph,a,total,tax,grand)+"\n"+SEP;
+if(ph||a){if(ph)t+="\nرقم الموبايل: "+ph;if(a)t+="\nالعنوان / ملحوظة: "+a;t+="\n"+SEP;}
+t+="\n\nشكراً لتعاملك معنا";
 return t;}
-function copyOrder(){if(!cartItems().length){toast("السلة فاضية 💗");return;}copyText(orderText(),"اتنسخ الطلب 📋💗");}
-function sendWhats(){if(!cartItems().length){toast("السلة فاضية 💗");return;}
+function requireName(){if($("cName").value.trim())return true;toast("اكتبي اسمك الأول عشان الطلب يطلع باسمك 💗");$("cName").focus();return false;}
+function copyOrder(){if(!cartItems().length){toast("السلة فاضية 💗");return;}if(!requireName())return;copyText(orderText(),"اتنسخ الطلب 📋💗");}
+function sendWhats(){if(!cartItems().length){toast("السلة فاضية 💗");return;}if(!requireName())return;
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(orderText()),"_blank");}
 function pickImg(input){const f=input.files[0];if(!f)return;
 const img=new Image(),url=URL.createObjectURL(f);
@@ -946,6 +992,7 @@ let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDef
 function installApp(){if(deferred)deferred.prompt();else toast("من قائمة المتصفح اختاري «إضافة إلى الشاشة الرئيسية» 📲");}
 $("hearts").innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*61)%100}%;font-size:${14+(i%4)*6}px;animation-duration:${9+(i%5)*3}s;animation-delay:${-i*1.3}s">💗</i>`).join("");
 if(PUBLIC_MODE||sessionStorage.getItem("ranosha_in"))showApp();
+showInvoice();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
