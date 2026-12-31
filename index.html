@@ -1347,7 +1347,16 @@ const SEED=[
 {"id": "c892", "name": "ليب اويل دياموند بيوتي 6056 كود 2610", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c892.jpg", "badge": "جديد ✨", "desc": "ليب اويل دياموند بيوتي 6056 كود 2610 — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c893", "name": "جهاز تدليك كود 2612", "price": 350, "cat": "أجهزة", "emoji": "⚡", "img": "product-c893.jpg", "badge": "جديد ✨", "desc": "جهاز تدليك كود 2612 — من قسم أجهزة في رنوشا ستور 👑"},
 {"id": "c894", "name": "شيت عين كود 2613", "price": 35, "cat": "سكين كير", "emoji": "🧴", "img": "product-c894.jpg", "badge": "جديد ✨", "desc": "شيت عين كود 2613 — من قسم سكين كير في رنوشا ستور 👑"},
-{"id": "c895", "name": "مصحح لارين 10105 كود 2614", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c895.jpg", "badge": "جديد ✨", "desc": "مصحح لارين 10105 كود 2614 — من قسم مكياج في رنوشا ستور 👑"}];
+{"id": "c895", "name": "مصحح لارين 10105 كود 2614", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c895.jpg", "badge": "جديد ✨", "desc": "مصحح لارين 10105 كود 2614 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c896", "name": "اسبلاش فيكتوريا ميني كود 2617", "price": 60, "cat": "برفان", "emoji": "🌸", "img": "product-c896.jpg", "badge": "جديد ✨", "desc": "اسبلاش فيكتوريا ميني كود 2617 — من قسم برفان في رنوشا ستور 👑"},
+{"id": "c897", "name": "ليفتر جلوس كيكو كود 2618", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c897.jpg", "badge": "جديد ✨", "desc": "ليفتر جلوس كيكو كود 2618 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c898", "name": "ليفتر كارت كود 2619", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c898.jpg", "badge": "جديد ✨", "desc": "ليفتر كارت كود 2619 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c899", "name": "برطمان بلندر لوكس كود 2620", "price": 65, "cat": "مكياج", "emoji": "💄", "img": "product-c899.jpg", "badge": "جديد ✨", "desc": "برطمان بلندر لوكس كود 2620 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c900", "name": "كبه يدوي استيل كود 2627", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c900.jpg", "badge": "جديد ✨", "desc": "كبه يدوي استيل كود 2627 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c901", "name": "شوب كرون كود 2628", "price": 55, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c901.jpg", "badge": "جديد ✨", "desc": "شوب كرون كود 2628 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c902", "name": "شوب كاس حلقات كود 2629", "price": 55, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c902.jpg", "badge": "جديد ✨", "desc": "شوب كاس حلقات كود 2629 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c903", "name": "شوب ميجا كود 2630", "price": 50, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c903.jpg", "badge": "جديد ✨", "desc": "شوب ميجا كود 2630 — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c904", "name": "عرض اسوره مسمار+كارتير+انسيال ضهر حيه+سلسله ضهر حيه كود2631", "price": 200, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c904.jpg", "badge": "جديد ✨", "desc": "عرض اسوره مسمار+كارتير+انسيال ضهر حيه+سلسله ضهر حيه كود2631 — من قسم اكسسوارات في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1357,12 +1366,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="111"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="112"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","111");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","112");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
