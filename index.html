@@ -1299,7 +1299,11 @@ const SEED=[
 {"id": "c844", "name": "اسكراب ايس كريم كانز 330جم كود 2547", "price": 100, "cat": "سكين كير", "emoji": "🧴", "img": "product-c844.jpg", "badge": "جديد ✨", "desc": "اسكراب ايس كريم كانز 330جم كود 2547 — من قسم سكين كير في رنوشا ستور 👑"},
 {"id": "c845", "name": "بادي جيل ايس كريم بامب 125مل كود 2546", "price": 65, "cat": "سكين كير", "emoji": "🧴", "img": "product-c845.jpg", "badge": "جديد ✨", "desc": "بادي جيل ايس كريم بامب 125مل كود 2546 — من قسم سكين كير في رنوشا ستور 👑"},
 {"id": "c846", "name": "اسبلاش ماركات 250 مل غطاء دهب كود 2549", "price": 145, "cat": "برفان", "emoji": "🌸", "img": "product-c846.jpg", "badge": "جديد ✨", "desc": "اسبلاش ماركات 250 مل غطاء دهب كود 2549 — من قسم برفان في رنوشا ستور 👑"},
-{"id": "c847", "name": "بلاشر ليكود ساندرا بخاخ 572 كود 2548", "price": 85, "cat": "مكياج", "emoji": "💄", "img": "product-c847.jpg", "badge": "جديد ✨", "desc": "بلاشر ليكود ساندرا بخاخ 572 كود 2548 — من قسم مكياج في رنوشا ستور 👑"}];
+{"id": "c847", "name": "بلاشر ليكود ساندرا بخاخ 572 كود 2548", "price": 85, "cat": "مكياج", "emoji": "💄", "img": "product-c847.jpg", "badge": "جديد ✨", "desc": "بلاشر ليكود ساندرا بخاخ 572 كود 2548 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c848", "name": "شامبو ستاركي 400مل كود 2551", "price": 95, "cat": "سكين كير", "emoji": "🧴", "img": "product-c848.jpg", "badge": "جديد ✨", "desc": "شامبو ستاركي 400مل كود 2551 — من قسم سكين كير في رنوشا ستور 👑"},
+{"id": "c849", "name": "كريم اساس كيكو كود 2552", "price": 90, "cat": "مكياج", "emoji": "💄", "img": "product-c849.jpg", "badge": "جديد ✨", "desc": "كريم اساس كيكو كود 2552 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c850", "name": "اساس هدي بيوتي كود 2553", "price": 95, "cat": "مكياج", "emoji": "💄", "img": "product-c850.jpg", "badge": "جديد ✨", "desc": "اساس هدي بيوتي كود 2553 — من قسم مكياج في رنوشا ستور 👑"},
+{"id": "c851", "name": "كونسيلر مايت كوين بي بي كود 2554", "price": 80, "cat": "مكياج", "emoji": "💄", "img": "product-c851.jpg", "badge": "جديد ✨", "desc": "كونسيلر مايت كوين بي بي كود 2554 — من قسم مكياج في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1309,12 +1313,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="108"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="109"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","108");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","109");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
