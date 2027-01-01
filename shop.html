@@ -1379,7 +1379,15 @@ const SEED=[
 {"id": "c923", "name": "طقم مج استيتش", "price": 250, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c923.jpg", "badge": "جديد ✨", "desc": "طقم مج استيتش — من قسم أدوات منزلية في رنوشا ستور 👑"},
 {"id": "c924", "name": "بيوتي بلندر 4ق", "price": 50, "cat": "مكياج", "emoji": "💄", "img": "product-c924.jpg", "badge": "جديد ✨", "desc": "بيوتي بلندر 4ق — من قسم مكياج في رنوشا ستور 👑"},
 {"id": "c925", "name": "إسفنجة استحمام سويت بيوتي", "price": 35, "cat": "سكين كير", "emoji": "🧴", "img": "product-c925.jpg", "badge": "جديد ✨", "desc": "إسفنجة استحمام سويت بيوتي — من قسم سكين كير في رنوشا ستور 👑"},
-{"id": "c926", "name": "شنطة جوتشي سلسلة", "price": 350, "cat": "شنط", "emoji": "👜", "img": "product-c926.jpg", "badge": "جديد ✨", "desc": "شنطة جوتشي سلسلة — من قسم شنط في رنوشا ستور 👑", "imgs": ["product-c926x1.jpg"]}];
+{"id": "c926", "name": "شنطة جوتشي سلسلة", "price": 350, "cat": "شنط", "emoji": "👜", "img": "product-c926.jpg", "badge": "جديد ✨", "desc": "شنطة جوتشي سلسلة — من قسم شنط في رنوشا ستور 👑", "imgs": ["product-c926x1.jpg"]},
+{"id": "c927", "name": "طقم اسوره كف", "price": 200, "cat": "اكسسوارات", "emoji": "💎", "img": "product-c927.jpg", "badge": "جديد ✨", "desc": "طقم اسوره كف — من قسم اكسسوارات في رنوشا ستور 👑"},
+{"id": "c928", "name": "زجاجة ميكي", "price": 30, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c928.jpg", "badge": "جديد ✨", "desc": "زجاجة ميكي — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c929", "name": "مج زجاجي HOH", "price": 45, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c929.jpg", "badge": "جديد ✨", "desc": "مج زجاجي HOH — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c930", "name": "طقم كوبايات زجاج 3ق", "price": 100, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c930.jpg", "badge": "جديد ✨", "desc": "طقم كوبايات زجاج 3ق — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c931", "name": "واتسونز بالم", "price": 150, "cat": "سكين كير", "emoji": "🧴", "img": "product-c931.jpg", "badge": "جديد ✨", "desc": "واتسونز بالم — من قسم سكين كير في رنوشا ستور 👑"},
+{"id": "c932", "name": "منظف تواليت باور جل", "price": 50, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c932.jpg", "badge": "جديد ✨", "desc": "منظف تواليت باور جل — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c933", "name": "معالق خشب", "price": 60, "cat": "أدوات منزلية", "emoji": "🏠", "img": "product-c933.jpg", "badge": "جديد ✨", "desc": "معالق خشب — من قسم أدوات منزلية في رنوشا ستور 👑"},
+{"id": "c934", "name": "برفان قصه مسك", "price": 450, "cat": "برفان", "emoji": "🌸", "img": "product-c934.jpg", "badge": "جديد ✨", "desc": "برفان قصه مسك — من قسم برفان في رنوشا ستور 👑"}];
 const $=id=>document.getElementById(id);
 const PUBLIC_MODE=document.documentElement.classList.contains("public");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1389,12 +1397,12 @@ let favs=JSON.parse(localStorage.getItem("ranosha_favs")||"[]");
 let products;
 try{
   const stored=JSON.parse(localStorage.getItem("ranosha_products")||"null");
-  if(stored&&localStorage.getItem("ranosha_ver")==="115"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
+  if(stored&&localStorage.getItem("ranosha_ver")==="116"){products=stored.filter(p=>!/^s\d+$/.test(String(p.id)));}
   else if(stored){const custom=stored.filter(p=>/^p\d/.test(String(p.id)));products=[...custom,...SEED];}
   else products=[...SEED];
 }catch(e){products=[...SEED];}
 {const ids=new Set(products.map(p=>String(p.id)));Object.keys(cart).forEach(k=>{if(!ids.has(k))delete cart[k];});favs=favs.filter(f=>ids.has(String(f)));}
-function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","115");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
+function save(){try{localStorage.setItem("ranosha_products",JSON.stringify(products));localStorage.setItem("ranosha_ver","116");localStorage.setItem("ranosha_cart2",JSON.stringify(cart));localStorage.setItem("ranosha_favs",JSON.stringify(favs));}catch(e){toast("مساحة الجهاز مليانة، امسحي منتج بصورة كبيرة 💗");}}
 save();
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2600);}
 function copyText(t,msg){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast(msg));else toast(t);}
